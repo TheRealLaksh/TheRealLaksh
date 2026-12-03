@@ -2,7 +2,7 @@
  "built": "2026-12-03",
  "since": "2022",
  "repos": 21,
- "contributions": 4860,
+ "contributions": 4894,
  "langs": [
   "TypeScript",
   "JavaScript",
@@ -1484,10 +1484,70 @@
   ],
   [
    "2026-12-03",
-   27
+   61
   ]
  ],
  "commits": [
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Keep client names out of the public repo",
+   "date": "2026-12-03"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Refresh the commit rain counter",
+   "date": "2026-12-03"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Keep the earlier cards for Portfolio, Namma",
+   "date": "2026-12-03"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Reshoot the ResumeDeck card: type live, ATS",
+   "date": "2026-12-03"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Reshoot the QR Art card: type the link, drop",
+   "date": "2026-12-03"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Rebuild screens.py as shot-list trailers, one",
+   "date": "2026-12-03"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Rewrite the profile README as a film",
+   "date": "2026-12-03"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Record Namma Space as a GPU-rendered walk",
+   "date": "2026-12-03"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Add live project screen cards recorded from",
+   "date": "2026-12-03"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Refresh the cinematic graphics in the",
+   "date": "2026-12-03"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Add scene title cards and rolling end credits",
+   "date": "2026-12-03"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Add commit rain with a rolling contribution",
+   "date": "2026-12-03"
+  },
   {
    "repo": "namma-space-r1",
    "msg": "tidy up the readme",
@@ -1624,23 +1684,8 @@
    "date": "2026-11-25"
   },
   {
-   "repo": "TheRealLaksh",
-   "msg": "Refresh project cards: Portfolio, ResumeDeck",
-   "date": "2026-11-25"
-  },
-  {
-   "repo": "TheRealLaksh",
-   "msg": "Add a Now section and refresh the About text",
-   "date": "2026-11-25"
-  },
-  {
    "repo": "Portfolio-V1",
    "msg": "Rename Profiley to ResumeDeck (new address",
-   "date": "2026-11-24"
-  },
-  {
-   "repo": "TheRealLaksh",
-   "msg": "Rename Profiley-Resume-Builder to ResumeDeck",
    "date": "2026-11-24"
   },
   {
@@ -1726,26 +1771,6 @@
   {
    "repo": "Portfolio-V1",
    "msg": "Fix double slash in the chat API URL",
-   "date": "2026-10-17"
-  },
-  {
-   "repo": "TheRealLaksh",
-   "msg": "Show eight project cards: add CaliBridge and",
-   "date": "2026-10-17"
-  },
-  {
-   "repo": "TheRealLaksh",
-   "msg": "Remove Masters' Union from the career timeline",
-   "date": "2026-10-17"
-  },
-  {
-   "repo": "TheRealLaksh",
-   "msg": "Add GSAP, Framer Motion and Razorpay to the",
-   "date": "2026-10-17"
-  },
-  {
-   "repo": "TheRealLaksh",
-   "msg": "Add Bestow to the journey, About text and",
    "date": "2026-10-17"
   },
   {
@@ -1867,31 +1892,6 @@
    "repo": "Callender-Events",
    "msg": "Rebuild Calibridge as a typed, tested",
    "date": "2026-10-09"
-  },
-  {
-   "repo": "TheRealLaksh",
-   "msg": "Link the new website from the README badges",
-   "date": "2026-10-08"
-  },
-  {
-   "repo": "TheRealLaksh",
-   "msg": "Add a website badge to the link badges",
-   "date": "2026-10-08"
-  },
-  {
-   "repo": "TheRealLaksh",
-   "msg": "Replace the About text and floating globe",
-   "date": "2026-10-08"
-  },
-  {
-   "repo": "TheRealLaksh",
-   "msg": "Add an About card generator with typed text",
-   "date": "2026-10-08"
-  },
-  {
-   "repo": "TheRealLaksh",
-   "msg": "Refresh graphics: six project cards",
-   "date": "2026-10-08"
   },
   {
    "repo": "Kalavrndam",
