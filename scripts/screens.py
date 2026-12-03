@@ -60,8 +60,36 @@ def card_frame(shot, url, title, desc, k, fonts):
     return im
 
 
+def walk_3d(page, grab):
+    """Namma Space: wait for the scan, enter, then pan, walk and turn like a camera operator."""
+    btn = page.get_by_role("button", name="Enter")
+    for _ in range(90):
+        if btn.is_enabled():
+            break
+        page.wait_for_timeout(1000)
+    btn.click()
+    page.wait_for_timeout(1500)
+    try:
+        page.get_by_role("button", name="Start exploring").click(timeout=3000)
+    except Exception:
+        pass
+    page.wait_for_timeout(1500)
+    shots = []
+    for key, frames in (("ArrowLeft", 26), ("w", 26), ("ArrowRight", 25)):
+        page.keyboard.down(key)
+        for _ in range(frames):
+            page.wait_for_timeout(70)
+            shots.append(grab())
+        page.keyboard.up(key)
+    return shots
+
+
 def record(page, key, url, title, desc, tmp, fonts):
     page.goto(url, wait_until="domcontentloaded", timeout=60000)
+    if key == "namma":
+        from io import BytesIO
+        shots = walk_3d(page, lambda: Image.open(BytesIO(page.screenshot())).convert("RGB"))
+        return encode(key, url, title, desc, tmp, fonts, shots, "3d walk")
     try:
         page.wait_for_load_state("networkidle", timeout=15000)
     except Exception:
@@ -105,12 +133,16 @@ def record(page, key, url, title, desc, tmp, fonts):
         for i in range(60):
             page.wait_for_timeout(110)
             shots.append(grab())
+    return encode(key, url, title, desc, tmp, fonts, shots, f"scroll {span}px")
+
+
+def encode(key, url, title, desc, tmp, fonts, shots, note):
     for k, s in enumerate(shots):
         card_frame(s, url, title, desc, k, fonts).save(os.path.join(tmp, f"{k:03d}.png"))
     out = os.path.join(OUT, f"screen-{key}.webp")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(tmp, "%03d.png"),
                     "-c:v", "libwebp_anim", "-lossless", "0", "-q:v", "70", "-compression_level", "6", "-loop", "0", out], check=True)
-    print(f"  {key:<11} {len(shots)} frames  {os.path.getsize(out) / 1024:7.0f} KB  scroll {span}px")
+    print(f"  {key:<11} {len(shots)} frames  {os.path.getsize(out) / 1024:7.0f} KB  {note}")
 
 
 def main():
@@ -119,7 +151,7 @@ def main():
              ImageFont.truetype(os.path.join(FONT, "DMMono-Regular.ttf"), 12))
     os.makedirs(OUT, exist_ok=True)
     with sync_playwright() as p:
-        b = p.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
+        b = p.chromium.launch(channel="chromium", args=["--use-angle=d3d11", "--ignore-gpu-blocklist", "--enable-gpu"])  # real GPU: WebGL sites need it
         for key, url, title, desc in PROJECTS:
             if want and key not in want:
                 continue
