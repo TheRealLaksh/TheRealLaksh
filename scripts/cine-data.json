@@ -1,0 +1,2092 @@
+{
+ "built": "2026-12-03",
+ "since": "2022",
+ "repos": 21,
+ "contributions": 4860,
+ "langs": [
+  "TypeScript",
+  "JavaScript",
+  "CSS",
+  "Python"
+ ],
+ "days": [
+  [
+   "2025-11-30",
+   0
+  ],
+  [
+   "2025-12-01",
+   3
+  ],
+  [
+   "2025-12-02",
+   0
+  ],
+  [
+   "2025-12-03",
+   2
+  ],
+  [
+   "2025-12-04",
+   0
+  ],
+  [
+   "2025-12-05",
+   0
+  ],
+  [
+   "2025-12-06",
+   108
+  ],
+  [
+   "2025-12-07",
+   132
+  ],
+  [
+   "2025-12-08",
+   17
+  ],
+  [
+   "2025-12-09",
+   41
+  ],
+  [
+   "2025-12-10",
+   0
+  ],
+  [
+   "2025-12-11",
+   0
+  ],
+  [
+   "2025-12-12",
+   0
+  ],
+  [
+   "2025-12-13",
+   0
+  ],
+  [
+   "2025-12-14",
+   70
+  ],
+  [
+   "2025-12-15",
+   38
+  ],
+  [
+   "2025-12-16",
+   0
+  ],
+  [
+   "2025-12-17",
+   2
+  ],
+  [
+   "2025-12-18",
+   0
+  ],
+  [
+   "2025-12-19",
+   4
+  ],
+  [
+   "2025-12-20",
+   9
+  ],
+  [
+   "2025-12-21",
+   0
+  ],
+  [
+   "2025-12-22",
+   0
+  ],
+  [
+   "2025-12-23",
+   0
+  ],
+  [
+   "2025-12-24",
+   9
+  ],
+  [
+   "2025-12-25",
+   10
+  ],
+  [
+   "2025-12-26",
+   0
+  ],
+  [
+   "2025-12-27",
+   0
+  ],
+  [
+   "2025-12-28",
+   0
+  ],
+  [
+   "2025-12-29",
+   7
+  ],
+  [
+   "2025-12-30",
+   5
+  ],
+  [
+   "2025-12-31",
+   18
+  ],
+  [
+   "2026-01-01",
+   0
+  ],
+  [
+   "2026-01-02",
+   12
+  ],
+  [
+   "2026-01-03",
+   0
+  ],
+  [
+   "2026-01-04",
+   0
+  ],
+  [
+   "2026-01-05",
+   0
+  ],
+  [
+   "2026-01-06",
+   0
+  ],
+  [
+   "2026-01-07",
+   15
+  ],
+  [
+   "2026-01-08",
+   0
+  ],
+  [
+   "2026-01-09",
+   0
+  ],
+  [
+   "2026-01-10",
+   0
+  ],
+  [
+   "2026-01-11",
+   0
+  ],
+  [
+   "2026-01-12",
+   9
+  ],
+  [
+   "2026-01-13",
+   22
+  ],
+  [
+   "2026-01-14",
+   0
+  ],
+  [
+   "2026-01-15",
+   0
+  ],
+  [
+   "2026-01-16",
+   0
+  ],
+  [
+   "2026-01-17",
+   2
+  ],
+  [
+   "2026-01-18",
+   0
+  ],
+  [
+   "2026-01-19",
+   0
+  ],
+  [
+   "2026-01-20",
+   0
+  ],
+  [
+   "2026-01-21",
+   8
+  ],
+  [
+   "2026-01-22",
+   3
+  ],
+  [
+   "2026-01-23",
+   0
+  ],
+  [
+   "2026-01-24",
+   7
+  ],
+  [
+   "2026-01-25",
+   21
+  ],
+  [
+   "2026-01-26",
+   2
+  ],
+  [
+   "2026-01-27",
+   21
+  ],
+  [
+   "2026-01-28",
+   12
+  ],
+  [
+   "2026-01-29",
+   6
+  ],
+  [
+   "2026-01-30",
+   0
+  ],
+  [
+   "2026-01-31",
+   1
+  ],
+  [
+   "2026-02-01",
+   16
+  ],
+  [
+   "2026-02-02",
+   0
+  ],
+  [
+   "2026-02-03",
+   0
+  ],
+  [
+   "2026-02-04",
+   0
+  ],
+  [
+   "2026-02-05",
+   0
+  ],
+  [
+   "2026-02-06",
+   0
+  ],
+  [
+   "2026-02-07",
+   0
+  ],
+  [
+   "2026-02-08",
+   0
+  ],
+  [
+   "2026-02-09",
+   0
+  ],
+  [
+   "2026-02-10",
+   0
+  ],
+  [
+   "2026-02-11",
+   0
+  ],
+  [
+   "2026-02-12",
+   0
+  ],
+  [
+   "2026-02-13",
+   0
+  ],
+  [
+   "2026-02-14",
+   0
+  ],
+  [
+   "2026-02-15",
+   0
+  ],
+  [
+   "2026-02-16",
+   0
+  ],
+  [
+   "2026-02-17",
+   0
+  ],
+  [
+   "2026-02-18",
+   0
+  ],
+  [
+   "2026-02-19",
+   0
+  ],
+  [
+   "2026-02-20",
+   0
+  ],
+  [
+   "2026-02-21",
+   0
+  ],
+  [
+   "2026-02-22",
+   0
+  ],
+  [
+   "2026-02-23",
+   0
+  ],
+  [
+   "2026-02-24",
+   0
+  ],
+  [
+   "2026-02-25",
+   0
+  ],
+  [
+   "2026-02-26",
+   0
+  ],
+  [
+   "2026-02-27",
+   0
+  ],
+  [
+   "2026-02-28",
+   0
+  ],
+  [
+   "2026-03-01",
+   0
+  ],
+  [
+   "2026-03-02",
+   0
+  ],
+  [
+   "2026-03-03",
+   0
+  ],
+  [
+   "2026-03-04",
+   0
+  ],
+  [
+   "2026-03-05",
+   0
+  ],
+  [
+   "2026-03-06",
+   0
+  ],
+  [
+   "2026-03-07",
+   0
+  ],
+  [
+   "2026-03-08",
+   0
+  ],
+  [
+   "2026-03-09",
+   0
+  ],
+  [
+   "2026-03-10",
+   0
+  ],
+  [
+   "2026-03-11",
+   0
+  ],
+  [
+   "2026-03-12",
+   0
+  ],
+  [
+   "2026-03-13",
+   0
+  ],
+  [
+   "2026-03-14",
+   0
+  ],
+  [
+   "2026-03-15",
+   0
+  ],
+  [
+   "2026-03-16",
+   0
+  ],
+  [
+   "2026-03-17",
+   0
+  ],
+  [
+   "2026-03-18",
+   0
+  ],
+  [
+   "2026-03-19",
+   0
+  ],
+  [
+   "2026-03-20",
+   0
+  ],
+  [
+   "2026-03-21",
+   0
+  ],
+  [
+   "2026-03-22",
+   0
+  ],
+  [
+   "2026-03-23",
+   0
+  ],
+  [
+   "2026-03-24",
+   0
+  ],
+  [
+   "2026-03-25",
+   0
+  ],
+  [
+   "2026-03-26",
+   0
+  ],
+  [
+   "2026-03-27",
+   0
+  ],
+  [
+   "2026-03-28",
+   0
+  ],
+  [
+   "2026-03-29",
+   0
+  ],
+  [
+   "2026-03-30",
+   0
+  ],
+  [
+   "2026-03-31",
+   0
+  ],
+  [
+   "2026-04-01",
+   0
+  ],
+  [
+   "2026-04-02",
+   0
+  ],
+  [
+   "2026-04-03",
+   0
+  ],
+  [
+   "2026-04-04",
+   0
+  ],
+  [
+   "2026-04-05",
+   0
+  ],
+  [
+   "2026-04-06",
+   0
+  ],
+  [
+   "2026-04-07",
+   0
+  ],
+  [
+   "2026-04-08",
+   0
+  ],
+  [
+   "2026-04-09",
+   0
+  ],
+  [
+   "2026-04-10",
+   0
+  ],
+  [
+   "2026-04-11",
+   0
+  ],
+  [
+   "2026-04-12",
+   0
+  ],
+  [
+   "2026-04-13",
+   0
+  ],
+  [
+   "2026-04-14",
+   9
+  ],
+  [
+   "2026-04-15",
+   0
+  ],
+  [
+   "2026-04-16",
+   0
+  ],
+  [
+   "2026-04-17",
+   0
+  ],
+  [
+   "2026-04-18",
+   0
+  ],
+  [
+   "2026-04-19",
+   16
+  ],
+  [
+   "2026-04-20",
+   10
+  ],
+  [
+   "2026-04-21",
+   3
+  ],
+  [
+   "2026-04-22",
+   0
+  ],
+  [
+   "2026-04-23",
+   0
+  ],
+  [
+   "2026-04-24",
+   0
+  ],
+  [
+   "2026-04-25",
+   0
+  ],
+  [
+   "2026-04-26",
+   0
+  ],
+  [
+   "2026-04-27",
+   0
+  ],
+  [
+   "2026-04-28",
+   0
+  ],
+  [
+   "2026-04-29",
+   0
+  ],
+  [
+   "2026-04-30",
+   0
+  ],
+  [
+   "2026-05-01",
+   0
+  ],
+  [
+   "2026-05-02",
+   0
+  ],
+  [
+   "2026-05-03",
+   0
+  ],
+  [
+   "2026-05-04",
+   0
+  ],
+  [
+   "2026-05-05",
+   0
+  ],
+  [
+   "2026-05-06",
+   0
+  ],
+  [
+   "2026-05-07",
+   0
+  ],
+  [
+   "2026-05-08",
+   0
+  ],
+  [
+   "2026-05-09",
+   0
+  ],
+  [
+   "2026-05-10",
+   0
+  ],
+  [
+   "2026-05-11",
+   0
+  ],
+  [
+   "2026-05-12",
+   0
+  ],
+  [
+   "2026-05-13",
+   0
+  ],
+  [
+   "2026-05-14",
+   0
+  ],
+  [
+   "2026-05-15",
+   0
+  ],
+  [
+   "2026-05-16",
+   0
+  ],
+  [
+   "2026-05-17",
+   0
+  ],
+  [
+   "2026-05-18",
+   0
+  ],
+  [
+   "2026-05-19",
+   4
+  ],
+  [
+   "2026-05-20",
+   0
+  ],
+  [
+   "2026-05-21",
+   0
+  ],
+  [
+   "2026-05-22",
+   0
+  ],
+  [
+   "2026-05-23",
+   0
+  ],
+  [
+   "2026-05-24",
+   0
+  ],
+  [
+   "2026-05-25",
+   0
+  ],
+  [
+   "2026-05-26",
+   0
+  ],
+  [
+   "2026-05-27",
+   0
+  ],
+  [
+   "2026-05-28",
+   0
+  ],
+  [
+   "2026-05-29",
+   0
+  ],
+  [
+   "2026-05-30",
+   0
+  ],
+  [
+   "2026-05-31",
+   0
+  ],
+  [
+   "2026-06-01",
+   0
+  ],
+  [
+   "2026-06-02",
+   0
+  ],
+  [
+   "2026-06-03",
+   0
+  ],
+  [
+   "2026-06-04",
+   0
+  ],
+  [
+   "2026-06-05",
+   0
+  ],
+  [
+   "2026-06-06",
+   0
+  ],
+  [
+   "2026-06-07",
+   0
+  ],
+  [
+   "2026-06-08",
+   0
+  ],
+  [
+   "2026-06-09",
+   0
+  ],
+  [
+   "2026-06-10",
+   0
+  ],
+  [
+   "2026-06-11",
+   0
+  ],
+  [
+   "2026-06-12",
+   0
+  ],
+  [
+   "2026-06-13",
+   1
+  ],
+  [
+   "2026-06-14",
+   4
+  ],
+  [
+   "2026-06-15",
+   0
+  ],
+  [
+   "2026-06-16",
+   0
+  ],
+  [
+   "2026-06-17",
+   0
+  ],
+  [
+   "2026-06-18",
+   0
+  ],
+  [
+   "2026-06-19",
+   0
+  ],
+  [
+   "2026-06-20",
+   0
+  ],
+  [
+   "2026-06-21",
+   0
+  ],
+  [
+   "2026-06-22",
+   0
+  ],
+  [
+   "2026-06-23",
+   0
+  ],
+  [
+   "2026-06-24",
+   0
+  ],
+  [
+   "2026-06-25",
+   0
+  ],
+  [
+   "2026-06-26",
+   0
+  ],
+  [
+   "2026-06-27",
+   0
+  ],
+  [
+   "2026-06-28",
+   0
+  ],
+  [
+   "2026-06-29",
+   0
+  ],
+  [
+   "2026-06-30",
+   0
+  ],
+  [
+   "2026-07-01",
+   0
+  ],
+  [
+   "2026-07-02",
+   0
+  ],
+  [
+   "2026-07-03",
+   0
+  ],
+  [
+   "2026-07-04",
+   0
+  ],
+  [
+   "2026-07-05",
+   0
+  ],
+  [
+   "2026-07-06",
+   0
+  ],
+  [
+   "2026-07-07",
+   0
+  ],
+  [
+   "2026-07-08",
+   0
+  ],
+  [
+   "2026-07-09",
+   0
+  ],
+  [
+   "2026-07-10",
+   0
+  ],
+  [
+   "2026-07-11",
+   0
+  ],
+  [
+   "2026-07-12",
+   0
+  ],
+  [
+   "2026-07-13",
+   0
+  ],
+  [
+   "2026-07-14",
+   0
+  ],
+  [
+   "2026-07-15",
+   0
+  ],
+  [
+   "2026-07-16",
+   0
+  ],
+  [
+   "2026-07-17",
+   3
+  ],
+  [
+   "2026-07-18",
+   0
+  ],
+  [
+   "2026-07-19",
+   0
+  ],
+  [
+   "2026-07-20",
+   0
+  ],
+  [
+   "2026-07-21",
+   0
+  ],
+  [
+   "2026-07-22",
+   0
+  ],
+  [
+   "2026-07-23",
+   0
+  ],
+  [
+   "2026-07-24",
+   0
+  ],
+  [
+   "2026-07-25",
+   0
+  ],
+  [
+   "2026-07-26",
+   0
+  ],
+  [
+   "2026-07-27",
+   0
+  ],
+  [
+   "2026-07-28",
+   0
+  ],
+  [
+   "2026-07-29",
+   0
+  ],
+  [
+   "2026-07-30",
+   0
+  ],
+  [
+   "2026-07-31",
+   0
+  ],
+  [
+   "2026-08-01",
+   0
+  ],
+  [
+   "2026-08-02",
+   0
+  ],
+  [
+   "2026-08-03",
+   0
+  ],
+  [
+   "2026-08-04",
+   7
+  ],
+  [
+   "2026-08-05",
+   6
+  ],
+  [
+   "2026-08-06",
+   0
+  ],
+  [
+   "2026-08-07",
+   0
+  ],
+  [
+   "2026-08-08",
+   0
+  ],
+  [
+   "2026-08-09",
+   0
+  ],
+  [
+   "2026-08-10",
+   0
+  ],
+  [
+   "2026-08-11",
+   0
+  ],
+  [
+   "2026-08-12",
+   0
+  ],
+  [
+   "2026-08-13",
+   0
+  ],
+  [
+   "2026-08-14",
+   0
+  ],
+  [
+   "2026-08-15",
+   0
+  ],
+  [
+   "2026-08-16",
+   0
+  ],
+  [
+   "2026-08-17",
+   0
+  ],
+  [
+   "2026-08-18",
+   0
+  ],
+  [
+   "2026-08-19",
+   0
+  ],
+  [
+   "2026-08-20",
+   0
+  ],
+  [
+   "2026-08-21",
+   0
+  ],
+  [
+   "2026-08-22",
+   0
+  ],
+  [
+   "2026-08-23",
+   0
+  ],
+  [
+   "2026-08-24",
+   0
+  ],
+  [
+   "2026-08-25",
+   0
+  ],
+  [
+   "2026-08-26",
+   1
+  ],
+  [
+   "2026-08-27",
+   0
+  ],
+  [
+   "2026-08-28",
+   0
+  ],
+  [
+   "2026-08-29",
+   0
+  ],
+  [
+   "2026-08-30",
+   0
+  ],
+  [
+   "2026-08-31",
+   0
+  ],
+  [
+   "2026-09-01",
+   0
+  ],
+  [
+   "2026-09-02",
+   0
+  ],
+  [
+   "2026-09-03",
+   9
+  ],
+  [
+   "2026-09-04",
+   0
+  ],
+  [
+   "2026-09-05",
+   1
+  ],
+  [
+   "2026-09-06",
+   1
+  ],
+  [
+   "2026-09-07",
+   0
+  ],
+  [
+   "2026-09-08",
+   3
+  ],
+  [
+   "2026-09-09",
+   2
+  ],
+  [
+   "2026-09-10",
+   0
+  ],
+  [
+   "2026-09-11",
+   1
+  ],
+  [
+   "2026-09-12",
+   0
+  ],
+  [
+   "2026-09-13",
+   11
+  ],
+  [
+   "2026-09-14",
+   6
+  ],
+  [
+   "2026-09-15",
+   5
+  ],
+  [
+   "2026-09-16",
+   0
+  ],
+  [
+   "2026-09-17",
+   4
+  ],
+  [
+   "2026-09-18",
+   0
+  ],
+  [
+   "2026-09-19",
+   0
+  ],
+  [
+   "2026-09-20",
+   38
+  ],
+  [
+   "2026-09-21",
+   21
+  ],
+  [
+   "2026-09-22",
+   24
+  ],
+  [
+   "2026-09-23",
+   2
+  ],
+  [
+   "2026-09-24",
+   3
+  ],
+  [
+   "2026-09-25",
+   0
+  ],
+  [
+   "2026-09-26",
+   19
+  ],
+  [
+   "2026-09-27",
+   30
+  ],
+  [
+   "2026-09-28",
+   27
+  ],
+  [
+   "2026-09-29",
+   14
+  ],
+  [
+   "2026-09-30",
+   7
+  ],
+  [
+   "2026-10-01",
+   13
+  ],
+  [
+   "2026-10-02",
+   19
+  ],
+  [
+   "2026-10-03",
+   42
+  ],
+  [
+   "2026-10-04",
+   75
+  ],
+  [
+   "2026-10-05",
+   39
+  ],
+  [
+   "2026-10-06",
+   53
+  ],
+  [
+   "2026-10-07",
+   22
+  ],
+  [
+   "2026-10-08",
+   59
+  ],
+  [
+   "2026-10-09",
+   71
+  ],
+  [
+   "2026-10-10",
+   66
+  ],
+  [
+   "2026-10-11",
+   76
+  ],
+  [
+   "2026-10-12",
+   49
+  ],
+  [
+   "2026-10-13",
+   67
+  ],
+  [
+   "2026-10-14",
+   48
+  ],
+  [
+   "2026-10-15",
+   38
+  ],
+  [
+   "2026-10-16",
+   77
+  ],
+  [
+   "2026-10-17",
+   0
+  ],
+  [
+   "2026-10-18",
+   100
+  ],
+  [
+   "2026-10-19",
+   113
+  ],
+  [
+   "2026-10-20",
+   40
+  ],
+  [
+   "2026-10-21",
+   82
+  ],
+  [
+   "2026-10-22",
+   106
+  ],
+  [
+   "2026-10-23",
+   56
+  ],
+  [
+   "2026-10-24",
+   76
+  ],
+  [
+   "2026-10-25",
+   77
+  ],
+  [
+   "2026-10-26",
+   56
+  ],
+  [
+   "2026-10-27",
+   51
+  ],
+  [
+   "2026-10-28",
+   12
+  ],
+  [
+   "2026-10-29",
+   20
+  ],
+  [
+   "2026-10-30",
+   27
+  ],
+  [
+   "2026-10-31",
+   7
+  ],
+  [
+   "2026-11-01",
+   21
+  ],
+  [
+   "2026-11-02",
+   101
+  ],
+  [
+   "2026-11-03",
+   53
+  ],
+  [
+   "2026-11-04",
+   30
+  ],
+  [
+   "2026-11-05",
+   57
+  ],
+  [
+   "2026-11-06",
+   69
+  ],
+  [
+   "2026-11-07",
+   43
+  ],
+  [
+   "2026-11-08",
+   38
+  ],
+  [
+   "2026-11-09",
+   52
+  ],
+  [
+   "2026-11-10",
+   29
+  ],
+  [
+   "2026-11-11",
+   50
+  ],
+  [
+   "2026-11-12",
+   79
+  ],
+  [
+   "2026-11-13",
+   64
+  ],
+  [
+   "2026-11-14",
+   85
+  ],
+  [
+   "2026-11-15",
+   46
+  ],
+  [
+   "2026-11-16",
+   56
+  ],
+  [
+   "2026-11-17",
+   98
+  ],
+  [
+   "2026-11-18",
+   22
+  ],
+  [
+   "2026-11-19",
+   15
+  ],
+  [
+   "2026-11-20",
+   113
+  ],
+  [
+   "2026-11-21",
+   72
+  ],
+  [
+   "2026-11-22",
+   194
+  ],
+  [
+   "2026-11-23",
+   116
+  ],
+  [
+   "2026-11-24",
+   77
+  ],
+  [
+   "2026-11-25",
+   113
+  ],
+  [
+   "2026-11-26",
+   125
+  ],
+  [
+   "2026-11-27",
+   105
+  ],
+  [
+   "2026-11-28",
+   108
+  ],
+  [
+   "2026-11-29",
+   86
+  ],
+  [
+   "2026-11-30",
+   20
+  ],
+  [
+   "2026-12-01",
+   88
+  ],
+  [
+   "2026-12-02",
+   47
+  ],
+  [
+   "2026-12-03",
+   27
+  ]
+ ],
+ "commits": [
+  {
+   "repo": "namma-space-r1",
+   "msg": "tidy up the readme",
+   "date": "2026-11-30"
+  },
+  {
+   "repo": "namma-space-r1",
+   "msg": "add demo clip of the app",
+   "date": "2026-11-30"
+  },
+  {
+   "repo": "namma-space-r1",
+   "msg": "round 2: search, places and navigation",
+   "date": "2026-11-29"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "docs: identity document check on hold",
+   "date": "2026-11-28"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "feat(image): drag text to move it",
+   "date": "2026-11-28"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "feat(image): find small labels, read mixed-script lines an",
+   "date": "2026-11-28"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "fix(image): make it obvious which field changes the pictur",
+   "date": "2026-11-28"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "docs: interface translation on hold",
+   "date": "2026-11-28"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "docs: status after the second release",
+   "date": "2026-11-28"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "test(device): retry the screen dump on a busy phone",
+   "date": "2026-11-28"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "fix(image): whole lines are boxed and digits read reliably",
+   "date": "2026-11-28"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "fix(image): show the whole picture when drawing a new text",
+   "date": "2026-11-28"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "feat(shell): finish sheet, drafts, sample, thumbnails, new",
+   "date": "2026-11-28"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "feat(viewer): real font preview and picker, overflow fit, ",
+   "date": "2026-11-28"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "feat(image): edit the text inside pictures with matched fo",
+   "date": "2026-11-28"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "feat(engine): real preview fonts, size-limited export, dra",
+   "date": "2026-11-28"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "docs: build plan from the research round",
+   "date": "2026-11-28"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "feat: contracts for faithful typing previews, size-limited",
+   "date": "2026-11-28"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "test(phone): device checklist and phone browser tests",
+   "date": "2026-11-28"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "feat(phone): type directly in the tapped line with one too",
+   "date": "2026-11-28"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "fix(text): every box groups, edits and re-edits cleanly; s",
+   "date": "2026-11-28"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "docs: handoff for the phone fixes and next work",
+   "date": "2026-11-28"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "test(device): drive the app with real touches on an Androi",
+   "date": "2026-11-28"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "docs: keep owner-restricted PDFs editable with a warning",
+   "date": "2026-11-28"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "docs: record summary email and secret-scan result",
+   "date": "2026-11-27"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "docs: mark the live link",
+   "date": "2026-11-27"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "docs: handoff for the live release",
+   "date": "2026-11-27"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "fix(deploy): stop Cloudflare injecting scripts into the pa",
+   "date": "2026-11-27"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "fix(text): spacing, layered and mixed-style fidelity, read",
+   "date": "2026-11-27"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "docs: describe features and limits",
+   "date": "2026-11-27"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "fix(viewer): keep a tap made while a change is saving",
+   "date": "2026-11-27"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "test: desktop and back-navigation browser tests",
+   "date": "2026-11-27"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "fix(shell): desktop and back-navigation fixes, restriction",
+   "date": "2026-11-27"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "fix(ocr): better mixed-language detection and pinned recog",
+   "date": "2026-11-27"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "fix(ops): guard hostile documents and keep list box highli",
+   "date": "2026-11-27"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "fix(engine): cap content parser nesting",
+   "date": "2026-11-27"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "fix(engine): restart a crashed or hung worker and replay t",
+   "date": "2026-11-27"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "fix(phone): landscape and 320px editor layout, dark swatch",
+   "date": "2026-11-27"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "docs: record Cloudflare Pages project and domain",
+   "date": "2026-11-27"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "fix(engine): record an undo step only when the document ch",
+   "date": "2026-11-27"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "feat(ocr): in-browser recognition and native-looking edits",
+   "date": "2026-11-27"
+  },
+  {
+   "repo": "pdfedit",
+   "msg": "docs: handoff status for text and tests",
+   "date": "2026-11-27"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Handoff: correct guide word count",
+   "date": "2026-11-25"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Expand 33 guides with interview prep and process sections ",
+   "date": "2026-11-25"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Expand guides with worked examples (round 2), update hando",
+   "date": "2026-11-25"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Expand all 50 guides with extra sections and FAQs (round 1",
+   "date": "2026-11-25"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Handoff: SEO guides deployed, sitemap submitted to Search ",
+   "date": "2026-11-25"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Link guides from home and footer, add crawlable home text,",
+   "date": "2026-11-25"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Add 11 guides on job search, cover letters and sharing",
+   "date": "2026-11-25"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Add 13 role-specific fresher resume guides",
+   "date": "2026-11-25"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Add 8 guides on resume sections and bullet points",
+   "date": "2026-11-25"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Add 18 guides: ATS basics and fresher resume basics",
+   "date": "2026-11-25"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Add static SEO guide generator and generated sitemap",
+   "date": "2026-11-25"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Remove IIT Madras from Education",
+   "date": "2026-11-25"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "/laksh-mu now uses the app view with the Masters' Union te",
+   "date": "2026-11-25"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Add Masters' Union table template",
+   "date": "2026-11-25"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Fix clipped logo wordmark",
+   "date": "2026-11-25"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Resume: add Bestow internship (ongoing), keep freelancing ",
+   "date": "2026-11-25"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Refresh project cards: Portfolio, ResumeDeck, Namma Space,",
+   "date": "2026-11-25"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Add a Now section and refresh the About text and hero role",
+   "date": "2026-11-25"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "CI: deploy to Cloudflare on main once the secrets exist",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "HANDOFF: rename follow-ups",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Tests: read saved data defensively while autosave is still",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "ResumeDeck: custom domains, docs, import hardening",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Rename Profiley to ResumeDeck, host on Cloudflare, new sha",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Add Playwright tests and a CI workflow",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "HANDOFF: Firebase project deleted, laksh doc copied",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Serve the share API from profiley-api.lakshpradhwani.com",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Move share links from Firebase to the Cloudflare API; add ",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Add the share-link API: Cloudflare Worker + D1",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Add share link expiry, a My links list and proposed Firest",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Add a free ATS keyword gap check to the Review tab",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Add multiple saved resumes and a backup reminder",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "HANDOFF: /laksh-mu and ShiftsDeal role update",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Add /laksh-mu: resume in the Masters' Union format with br",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Add SEO listings and brand tech collaborations to the Shif",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "HANDOFF: Unified Mentor number skipped",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Add Calibridge Lighthouse result to the /laksh resume",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Per-path canonical and noindex for shared resumes; /laksh ",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Add JSON-LD, og:site_name and image details; drop stale ye",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "Add a real sitemap.xml and block /api/ in robots.txt",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "Portfolio-V1",
+   "msg": "Rename Profiley to ResumeDeck (new address, repo name and ",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Rename Profiley-Resume-Builder to ResumeDeck in the projec",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Add a Weather Agent, show which agents answered, fix dupli",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Speed, memory, Hindi and a grounded explanation for the fr",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Add screen-recorded demo video tooling, shotlist and hando",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Add screen-recorded video brief (replaces the motion-graph",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "README: list all three Agentverse profile links in the sub",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Soften restart note in checklist",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Add start and stop scripts for the three agents",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Record README redesign in handoff",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "README: branded architecture image instead of the mermaid ",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "README: agents as readable blocks instead of a wide table",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "README: centered hero, at-a-glance block, answer image, ar",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "README review fixes: badges in agent READMEs, run and test",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Add detailed video brief for the /brag session",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Add submission docs: README, write-up, video script, check",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Add profile picture and banner, log incoming messages, rec",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Handle ASI:One prose card taps and typed load-plan request",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Add interactive card, load planner and offline self-tests",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Add offline fallbacks: saved price snapshot and estimated ",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Source the cost assumptions, add chat overrides and SOURCE",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Record cache warm-up and test results",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Add geocode cache warm-up script",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Fix reply wording for buyer mode and plural; record profil",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Record end-to-end ASI:One success in handoff",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Add front ASI:One agent, net-price ranking and chat test; ",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Add Price and Logistics agents with local end-to-end test",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Retry mandi price fetch on timeout; record verified fresh ",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Add Mandi Net-Price Desk core: geocode, OSRM route, net-pr",
+   "date": "2026-10-24"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Handoff: ASI:One chat leg verified end to end, test agent ",
+   "date": "2026-10-23"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Fix template: endpoint overrides mailbox, set only one",
+   "date": "2026-10-23"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Fix ASI:One API key URL and update handoff status",
+   "date": "2026-10-23"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Add working Sun-expert chat agent template (ASI:One compat",
+   "date": "2026-10-23"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Add HANDOFF.md and its automation (stop hook, pre-commit r",
+   "date": "2026-10-23"
+  },
+  {
+   "repo": "fetchathon-3-agent",
+   "msg": "Add README with required badges, gitignore, env example an",
+   "date": "2026-10-23"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "HANDOFF: refresh auto block",
+   "date": "2026-10-18"
+  },
+  {
+   "repo": "ResumeDeck",
+   "msg": "HANDOFF: /laksh is live",
+   "date": "2026-10-18"
+  },
+  {
+   "repo": "Portfolio-V1",
+   "msg": "Rewrite the README as a project page",
+   "date": "2026-10-18"
+  },
+  {
+   "repo": "Portfolio-V1",
+   "msg": "Add README media: animated SVGs, recording, screenshots",
+   "date": "2026-10-18"
+  }
+ ]
+}
