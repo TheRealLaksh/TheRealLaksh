@@ -514,6 +514,69 @@ def rain(d):
     return doc(W, H, body, defs, css, f"Commit rain: {n:,} contributions in the last year, latest commit {latest['msg']}")
 
 
+# ---------------------------------------------------------------------------- 4. scene slates (section headings)
+def slate(num, title, note):
+    W, H = 1200, 150
+    cx = W / 2
+    small, _ = txt(MB, f"SCENE {num:02d}", 12, cx, 42, GREY, 7, "m")
+    big, bw = txt(A, title.upper(), 46, cx, 42 + 18 + cap(A, 46), "url(#chromes)", 5, "m")
+    sub, _ = txt(M, note, 12, cx, H - 24, DIM, 1.5, "m")
+    shine = f'<g clip-path="url(#tclip)"><rect x="0" y="40" width="160" height="80" fill="url(#shine)" style="animation:sl 6s cubic-bezier(.45,0,.3,1) 1s infinite"/></g>'
+    d_ = re.search(r'd="([^"]+)"', big).group(1)
+    lines = (f'<rect x="{cx - bw / 2 - 210:.0f}" y="{60 + cap(A, 46) / 2:.0f}" width="170" height="1" fill="#3a4049" style="transform-origin:{cx - bw / 2 - 40:.0f}px 0;animation:grow 1s ease-out .3s both"/>'
+             f'<rect x="{cx + bw / 2 + 40:.0f}" y="{60 + cap(A, 46) / 2:.0f}" width="170" height="1" fill="#3a4049" style="transform-origin:{cx + bw / 2 + 40:.0f}px 0;animation:grow 1s ease-out .3s both"/>')
+    defs = (f'<clipPath id="tclip"><path d="{d_}"/></clipPath>'
+            f'<linearGradient id="chromes" gradientUnits="userSpaceOnUse" x1="0" y1="60" x2="0" y2="{60 + cap(A, 46)}"><stop offset="0" stop-color="#ffffff"/><stop offset=".48" stop-color="#e8ecf0"/><stop offset=".52" stop-color="#8e969f"/><stop offset="1" stop-color="#d9dee3"/></linearGradient>'
+            '<linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>')
+    css = ("@keyframes sl{0%{transform:translateX(-200px) skewX(-22deg)}35%,100%{transform:translateX(1400px) skewX(-22deg)}}"
+           "@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}")
+    body = (f'<rect width="{W}" height="{H}" fill="#050506"/>{lines}<g style="animation:rise .6s ease-out both">{small}</g>'
+            f'<g style="animation:rise .7s ease-out .15s both">{big}{shine}</g><g style="animation:rise .6s ease-out .4s both">{sub}</g>')
+    return doc(W, H, body, defs, css, f"Scene {num}: {title}")
+
+
+# ---------------------------------------------------------------------------- 5. rolling end credits (footer)
+def end(d):
+    W, H = 1200, 420
+    cx = W / 2
+    rows = [
+        ("Directed, written and shipped by", "Laksh Pradhwani"),
+        ("Starring", "ResumeDeck   Namma Space   QR Art   Portfolio"),
+        ("Also starring", "Vaultara   Helios   CaliBridge   pdfedit"),
+        ("Special appearance", "Wrecking Ball, Techfest IIT Bombay 2026 finalist"),
+        ("Languages", "   ".join(d["langs"])),
+        ("Contributions", f'{d["contributions"]:,} in the last year'),
+        ("Produced with", "ShiftsDeal   Bestow"),
+        ("On GitHub since", d["since"]),
+        ("Shot on location", "India"),
+        ("Reach the director", "lakshpradhwani.com   linkedin.com/in/laksh-pradhwani"),
+    ]
+    y = H + 40
+    roll = txt(S, "a film by", 28, cx, y, "#c9d1d9", 0, "m")[0]
+    y += 62
+    roll += txt(A, "LAKSH PRADHWANI", 58, cx, y, "url(#chromee)", 5, "m")[0]
+    gy = y
+    y += 80
+    for role, who in rows:
+        roll += txt(M, role.upper(), 12, cx - 22, y, GREY, 2.5, "r")[0] + txt(MB, who, 16, cx + 22, y + 1, WHITE)[0]
+        y += 44
+    y += 50
+    roll += txt(A, "THANKS FOR WATCHING", 40, cx, y, WHITE, 4, "m")[0]
+    y += 34
+    roll += txt(M, "THEREALLAKSH  /  REEL 01  /  " + d["built"][:4], 11, cx, y, DIM, 3, "m")[0]
+    total = y + 60
+    dur = total / 26
+    defs = (f'<linearGradient id="chromee" gradientUnits="userSpaceOnUse" x1="0" y1="{gy - cap(A, 58)}" x2="0" y2="{gy}"><stop offset="0" stop-color="#ffffff"/><stop offset=".48" stop-color="#e8ecf0"/><stop offset=".52" stop-color="#8e969f"/><stop offset="1" stop-color="#d9dee3"/></linearGradient>'
+            '<linearGradient id="fadev" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".22" stop-color="#fff"/><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+            f'<mask id="fade"><rect width="{W}" height="{H}" fill="url(#fadev)"/></mask>')
+    gdef, _ = grain_defs()
+    vdef, vig = vignette(W, H, .6)
+    css = GRAIN_CSS + f"@keyframes roll{{from{{transform:translateY(0)}}to{{transform:translateY({-total:.0f}px)}}}}"
+    body = (f'<rect width="{W}" height="{H}" fill="#050506"/>' + dust(20, W, H, 13)
+            + f'<g mask="url(#fade)"><g style="animation:roll {dur:.1f}s linear infinite">{roll}</g></g>{vig}{grain_layer(W, H, .05)}')
+    return doc(W, H, body, gdef + vdef + defs, css, "End credits: a film by Laksh Pradhwani. Thanks for watching.")
+
+
 # ---------------------------------------------------------------------------- run
 def main():
     if sys.argv[1:] == ["data"]:
@@ -524,6 +587,10 @@ def main():
     save("credits.svg", credits(d))
     save("holo.svg", holo(d))
     save("rain.svg", rain(d))
+    save("scene-work.svg", slate(2, "The work", "every project below is the live site, playing right now"))
+    save("scene-now.svg", slate(3, "Now", "what is on the desk this month"))
+    save("scene-path.svg", slate(4, "The path", "how it got here"))
+    save("end.svg", end(d))
 
 
 if __name__ == "__main__":
