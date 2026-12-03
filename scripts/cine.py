@@ -149,6 +149,17 @@ SKIP = re.compile(r"^(chore|merge|revert|vault backup|wip\b|initial commit|updat
                   r"bestow client|handoff|secret|identity|@|https?://|claude", re.I)
 
 
+def _extra_block():
+    """Words to keep off the profile (client names) must not be written into this public repo: they come from the CINE_BLOCK
+    environment variable (an optional repo secret in the Action) or from the local, git-ignored file scripts/.cine-block."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".cine-block")
+    raw = os.environ.get("CINE_BLOCK") or (open(path, encoding="utf-8").read() if os.path.exists(path) else "")
+    return re.compile(raw.strip(), re.I) if raw.strip() else None
+
+
+BLOCK = _extra_block()
+
+
 def api(url, body=None):
     req = urllib.request.Request(url, data=json.dumps(body).encode() if body else None,
                                  headers={"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}", "Content-Type": "application/json",
@@ -193,7 +204,7 @@ def fetch_data():
         for c in rows:
             msg = c["commit"]["message"].split("\n")[0].strip().rstrip(".")
             key = msg.lower()
-            if len(msg) < 8 or SKIP.search(msg) or key in seen or kept >= 12:
+            if len(msg) < 8 or SKIP.search(msg) or (BLOCK and BLOCK.search(msg)) or key in seen or kept >= 12:
                 continue
             seen.add(key)
             kept += 1
