@@ -305,6 +305,128 @@ def credits(d):
     return doc(W, H, out, defs, GRAIN_CSS + "".join(tl.css), f"Opening credits: Laksh Pradhwani, {n:,} contributions")
 
 
+# ---------------------------------------------------------------------------- 2. holo ID card (about)
+def wrap(text, n):
+    lines, cur = [], ""
+    for w in text.split():
+        if len(cur) + len(w) + 1 <= n:
+            cur = (cur + " " + w).strip()
+        else:
+            lines.append(cur)
+            cur = w
+    return lines + [cur]
+
+
+def star4(x, y, r):
+    k = r * .28
+    return f"M{x} {y - r}Q{x + k} {y - k} {x + r} {y}Q{x + k} {y + k} {x} {y + r}Q{x - k} {y + k} {x - r} {y}Q{x - k} {y - k} {x} {y - r}Z"
+
+
+def holo(d):
+    W, H = 1200, 560
+    x0, y0, cw, chh = 150, 40, 340, 480
+    ccx, ccy = x0 + cw / 2, y0 + chh / 2
+    n = d["contributions"]
+    days = [c for _, c in d["days"]][-364:]
+    weeks = [sum(days[i:i + 7]) for i in range(0, len(days), 7)]
+
+    # card art: the year as a mountain range, with the day grid under it
+    ax, ay, aw, ah = x0 + 24, y0 + 100, cw - 48, 150
+    peak = max(weeks) or 1
+    pts = [(ax + 6 + (aw - 12) * i / (len(weeks) - 1), ay + 104 - 74 * (v / peak) ** .7) for i, v in enumerate(weeks)]
+    ridge = f"M{ax} {ay + 104}L" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + f"L{ax + aw} {ay + 104}Z"
+    ridge_line = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
+    cell, gap = 4.3, 1.05
+    gx0 = ax + (aw - 52 * (cell + gap)) / 2
+    grid = ""
+    mx = max(days) or 1
+    for i, c in enumerate(days[-364:]):
+        col, row = divmod(i, 7)
+        lvl = 0 if c == 0 else .3 + .7 * min(1, (c / mx) ** .5)
+        grid += f'<rect x="{gx0 + col * (cell + gap):.1f}" y="{ay + 112 + row * (cell + gap):.1f}" width="{cell}" height="{cell}" rx=".8" fill="#fff" opacity="{max(lvl, .07):.2f}"/>'
+    art = (f'<rect x="{ax}" y="{ay}" width="{aw}" height="{ah}" rx="8" fill="#06070a" stroke="#3a4049"/>'
+           f'<path d="{ridge}" fill="url(#ridgefill)"/><path d="{ridge_line}" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/>{grid}'
+           + txt(MB, f"PEAK WEEK {peak}", 9, ax + 10, ay + 17, "#c9d1d9", 1.5)[0] + txt(M, "LAST 52 WEEKS", 9, ax + aw - 10, ay + 17, "#6e7681", 1.5, "r")[0])
+
+    face = ""
+    nm, _ = txt(A, "LAKSH PRADHWANI", 30, x0 + 26, y0 + 62, "#ffffff", .6)
+    nmd = re.search(r'd="([^"]+)"', nm).group(1)
+    face += nm
+    face += txt(MB, f"{n:,} XP", 13, x0 + cw - 26, y0 + 60, "#ffffff", .5, "r")[0]
+    face += txt(M, "FULL-STACK  /  ML  /  ROBOTICS", 10.5, x0 + 26, y0 + 84, GREY, 2.2)[0]
+    face += art
+    face += txt(M, "Card art: every day of the last year, one square each.", 9, x0 + 26, y0 + 268, DIM)[0]
+    abil = [("Ship it", "Full-stack apps with CMS admins, payments and auth, in production."),
+            ("Sim to real", "Trains a ball robot in sim, then builds it. Techfest 2026 finalist.")]
+    y = y0 + 300
+    for title, desc in abil:
+        face += (f'<circle cx="{x0 + 34}" cy="{y - 5}" r="7" fill="none" stroke="#fff" stroke-width="1.3"/><circle cx="{x0 + 34}" cy="{y - 5}" r="2.6" fill="#fff"/>'
+                 + txt(MB, title, 14, x0 + 50, y, "#ffffff")[0])
+        for k, ln in enumerate(wrap(desc, 43)):
+            face += txt(M, ln, 10.5, x0 + 50, y + 19 + k * 15, SOFT)[0]
+        y += 54
+    face += f'<rect x="{x0 + 24}" y="{y0 + 404}" width="{cw - 48}" height="1" fill="#3a4049"/>'
+    cols = [("REPOS", str(d["repos"])), ("TOP LANGUAGE", d["langs"][0]), ("ON GITHUB", f"SINCE {d['since']}")]
+    for k, (lab, val) in enumerate(cols):
+        x = x0 + 26 + (0, 74, 190)[k]
+        face += txt(M, lab, 8.5, x, y0 + 425, GREY, 1.5)[0] + txt(MB, val, 14, x, y0 + 445, "#ffffff")[0]
+    face += txt(M, "NO. 001/001  HOLO RARE", 8.5, x0 + 26, y0 + 466, DIM, 1.5)[0] + txt(M, f"{d['built'][:4]} THEREALLAKSH", 8.5, x0 + cw - 26, y0 + 466, DIM, 1.5, "r")[0]
+
+    rnd = random.Random(8)
+    sparks = "".join(f'<path d="{star4(rnd.uniform(x0 + 20, x0 + cw - 20), rnd.uniform(y0 + 20, y0 + chh - 20), rnd.choice([2.5, 3.5, 4.5]))}" fill="#fff" '
+                     f'style="animation:twk {rnd.uniform(1.6, 3.6):.1f}s ease-in-out {-rnd.uniform(0, 3):.1f}s infinite"/>' for _ in range(9))
+    card = (f'<rect x="{x0}" y="{y0}" width="{cw}" height="{chh}" rx="18" fill="url(#cardbg)"/>'
+            f'<g clip-path="url(#cardclip)">'
+            f'<rect x="{x0}" y="{y0}" width="{cw}" height="{chh}" fill="url(#foil)"/>'
+            f'{face}'
+            f'<rect x="{x0 - cw}" y="{y0}" width="{cw * 3}" height="{chh}" fill="url(#holo)" opacity=".2" style="mix-blend-mode:screen;animation:sheen 7s ease-in-out infinite"/>'
+            f'<g style="mix-blend-mode:multiply"><g clip-path="url(#artclip)"><rect x="{x0 - cw}" y="{y0}" width="{cw * 3}" height="{chh}" fill="url(#holo)" style="animation:sheen 7s ease-in-out infinite"/></g></g>'
+            f'<rect x="{x0 - 160}" y="{y0 - 20}" width="150" height="{chh + 40}" fill="url(#glare)" style="animation:glare 7s ease-in-out infinite"/>'
+            f'{sparks}</g>'
+            f'<rect x="{x0 + 1.25}" y="{y0 + 1.25}" width="{cw - 2.5}" height="{chh - 2.5}" rx="17" fill="none" stroke="url(#edge)" stroke-width="2.5"/>'
+            f'<rect x="{x0 + 12}" y="{y0 + 12}" width="{cw - 24}" height="{chh - 24}" rx="10" fill="none" stroke="#2d333b"/>')
+    card = f'<g style="transform-origin:{ccx}px {ccy}px;animation:tilt 7s ease-in-out infinite">{card}</g>'
+
+    # the intro beside the card
+    tx = 580
+    side = txt(MB, "SCENE 01  /  ORIGIN", 12, tx, 110, GREY, 6)[0]
+    side += f'<g style="animation:rise .7s ease-out .2s both">{txt(S, "Hello, I am Laksh.", 54, tx, 172, "#ffffff")[0]}</g>'
+    para = ("Full-stack developer and tech head at ShiftsDeal. I build company websites with CMS admin panels as a freelancer, "
+            "ship my own products like ResumeDeck and QR Art, and build robots: Wrecking Ball is a Techfest IIT Bombay 2026 finalist. "
+            "Studying data science and AI on the way to ML engineering.")
+    lines = wrap(para, 54)
+    for i, ln in enumerate(lines):
+        side += f'<g style="animation:rise .6s ease-out {.5 + i * .12:.2f}s both">{txt(M, ln, 16, tx, 226 + i * 30, SOFT)[0]}</g>'
+    yq = 226 + len(lines) * 30 + 28
+    q, qw = txt(M, "# ready to build something together?", 14, tx, yq, DIM)
+    side += f'<g style="animation:rise .6s ease-out {.6 + len(lines) * .12:.2f}s both">{q}</g>'
+    side += f'<rect x="{tx + qw + 6:.0f}" y="{yq - 13}" width="8" height="16" fill="{WHITE}" style="animation:blink 1.1s steps(1) 2s infinite"/>'
+
+    gdef, _ = grain_defs()
+    vdef, vig = vignette(W, H, .7)
+    defs = (gdef + vdef +
+            f'<clipPath id="cardclip"><rect x="{x0}" y="{y0}" width="{cw}" height="{chh}" rx="18"/></clipPath>'
+            f'<clipPath id="artclip"><rect x="{ax}" y="{ay}" width="{aw}" height="{ah}" rx="8"/><path d="{nmd}"/></clipPath>'
+            '<linearGradient id="cardbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1e24"/><stop offset=".55" stop-color="#0e1014"/><stop offset="1" stop-color="#16181d"/></linearGradient>'
+            '<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".3" stop-color="#6b737c"/><stop offset=".55" stop-color="#e6eaee"/><stop offset=".8" stop-color="#596069"/><stop offset="1" stop-color="#d0d6dc"/></linearGradient>'
+            '<linearGradient id="holo" x1="0" x2="1" y1="0" y2=".35">' + "".join(f'<stop offset="{i / 12:.3f}" stop-color="{c}"/>' for i, c in enumerate(
+                ["#00e5ff", "#7c4dff", "#ff4f9a", "#ffd54f", "#64ffda", "#00b0ff", "#b388ff", "#ff80ab", "#ffe57f", "#69f0ae", "#00e5ff", "#7c4dff", "#ff4f9a"])) + '</linearGradient>'
+            '<linearGradient id="glare" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+            '<linearGradient id="ridgefill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient>'
+            '<pattern id="foil" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V7" stroke="#fff" stroke-opacity=".035" stroke-width="1"/></pattern>'
+            '<radialGradient id="spot" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".11"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>')
+    css = (GRAIN_CSS +
+           "@keyframes tilt{0%,100%{transform:translateY(0) skewY(2.6deg) scaleX(.95)}25%{transform:translateY(-5px) skewY(0) scaleX(1)}"
+           "50%{transform:translateY(-9px) skewY(-2.6deg) scaleX(.95)}75%{transform:translateY(-5px) skewY(0) scaleX(1)}}"
+           f"@keyframes sheen{{0%,100%{{transform:translateX({-cw * .9:.0f}px)}}50%{{transform:translateX({cw * .9:.0f}px)}}}}"
+           f"@keyframes glare{{0%,100%{{transform:translateX(0) skewX(-18deg)}}50%{{transform:translateX({cw + 320}px) skewX(-18deg)}}}}"
+           "@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}"
+           "@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}")
+    body = (f'<rect width="{W}" height="{H}" fill="#050506"/><ellipse cx="{ccx}" cy="{ccy}" rx="330" ry="300" fill="url(#spot)"/>'
+            + dust(24, W, H, 9, (60, 20, 600, 540)) + card + side + vig + grain_layer(W, H, .05))
+    return doc(W, H, body, defs, css, "Holographic ID card for Laksh Pradhwani with real GitHub stats, and a short intro")
+
+
 # ---------------------------------------------------------------------------- run
 def main():
     if sys.argv[1:] == ["data"]:
@@ -313,6 +435,7 @@ def main():
     d = json.load(open(DATA, encoding="utf-8"))
     print("drawing assets/cine from data built", d["built"])
     save("credits.svg", credits(d))
+    save("holo.svg", holo(d))
 
 
 if __name__ == "__main__":
