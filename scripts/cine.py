@@ -146,7 +146,7 @@ RAIN_REPOS = ["namma-space-r1", "pdfedit", "ResumeDeck", "Portfolio-V1", "Helios
               "mercatora", "Callender-Events", "Aura-PA", "Kalavrndam", "mp3-downloader", "Indias-Got-Latent", "stranger-things",
               "code-and-canvas-blog", "ai-era-infographic", "TheRealLaksh"]
 SKIP = re.compile(r"^(chore|merge|revert|vault backup|wip\b|initial commit|update readme\.md$|create readme|add files via upload)|"
-                  r"futran|cryogas|repoly|vcan|bestow client|@|https?://|claude", re.I)
+                  r"futran|cryogas|repoly|vcan|bestow client|handoff|secret|identity|@|https?://|claude", re.I)
 
 
 def api(url, body=None):
@@ -184,6 +184,7 @@ def fetch_data():
     langs = [k for k, _ in sorted(sizes.items(), key=lambda kv: -kv[1])][:4]
     commits, seen = [], set()
     for repo in RAIN_REPOS:
+        kept = 0
         try:
             rows = api(f"https://api.github.com/repos/{LOGIN}/{repo}/commits?author={LOGIN}&per_page=40")
         except Exception as e:  # repo renamed or empty: skip it
@@ -192,10 +193,13 @@ def fetch_data():
         for c in rows:
             msg = c["commit"]["message"].split("\n")[0].strip().rstrip(".")
             key = msg.lower()
-            if len(msg) < 8 or SKIP.search(msg) or key in seen:
+            if len(msg) < 8 or SKIP.search(msg) or key in seen or kept >= 12:
                 continue
             seen.add(key)
-            commits.append({"repo": repo, "msg": msg[:58], "date": c["commit"]["author"]["date"][:10]})
+            kept += 1
+            if len(msg) > 46:
+                msg = msg[:46].rsplit(" ", 1)[0].rstrip(",;:")
+            commits.append({"repo": repo, "msg": msg, "date": c["commit"]["author"]["date"][:10]})
     commits.sort(key=lambda c: c["date"], reverse=True)
     data = {"built": dt.date.today().isoformat(), "since": u["createdAt"][:4], "repos": u["repositories"]["totalCount"],
             "contributions": total, "langs": langs, "days": days, "commits": commits[:120]}
@@ -427,6 +431,89 @@ def holo(d):
     return doc(W, H, body, defs, css, "Holographic ID card for Laksh Pradhwani with real GitHub stats, and a short intro")
 
 
+# ---------------------------------------------------------------------------- 3. commit rain (numbers)
+def rain(d):
+    W, H = 1200, 460
+    rnd = random.Random(21)
+    msgs = [c["msg"] for c in d["commits"]] or ["no commits yet"]
+    latest = d["commits"][0] if d["commits"] else {"msg": "", "repo": "", "date": d["built"]}
+    n = d["contributions"]
+    family = "dmr"
+    used = "".join(msgs) + "0123456789"
+    layers = [(28, 10, 12, (13, 18), .28), (20, 12, 14.5, (9, 13), .5), (11, 15, 18, (6, 9), .95)]
+    cols = ""
+    k = 0
+    for count, size, lh, (s0, s1), op in layers:
+        xs = sorted(rnd.uniform(14, W - 14) for _ in range(count))
+        for x in xs:
+            msg = msgs[k % len(msgs)][:34]
+            k += 1
+            h = len(msg) * lh
+            dur = rnd.uniform(s0, s1)
+            spans = "".join(f'<tspan x="{x:.0f}" y="{(i + 1) * lh:.1f}">{ch if ch != " " else "&#160;"}</tspan>' for i, ch in enumerate(msg[:-1]))
+            head = msg[-1] if msg[-1] != " " else "."
+            cols += (f'<g style="--h:{-h - 20:.0f}px;animation:fall {dur:.1f}s linear {-rnd.uniform(0, dur):.1f}s infinite" opacity="{op}">'
+                     f'<text font-family="{family}" font-size="{size}" text-anchor="middle" fill="url(#trail)">{spans}</text>'
+                     f'<text font-family="{family}" font-size="{size}" text-anchor="middle" fill="#fff" x="{x:.0f}" y="{len(msg) * lh:.1f}">{head}</text></g>')
+
+    # odometer counter
+    digits = f"{n:,}"
+    size = 128
+    ch = cap(A, size)
+    adv = A.width("0", size, 4)
+    comma_w = A.width(",", size, 4)
+    total_w = sum(comma_w if c == "," else adv for c in digits)
+    x = W / 2 - total_w / 2
+    base = 214
+    odo = ""
+    clips = ""
+    dn = 0
+    for i, c in enumerate(digits):
+        if c == ",":
+            odo += txt(A, ",", size, x, base, "url(#chrome)", 0)[0]
+            x += comma_w
+            continue
+        target = int(c)
+        step = ch * 1.25
+        strip = "".join(txt(A, str(v % 10), size, x + adv / 2 - 2, base + j * step, "url(#chrome)", 0, "m")[0] for j, v in enumerate(range(20 + target + 1)))
+        end = -(20 + target) * step
+        clips += f'<clipPath id="od{i}"><rect x="{x - 4:.0f}" y="{base - ch - 6:.0f}" width="{adv + 4:.0f}" height="{ch + 12:.0f}"/></clipPath>'
+        odo += (f'<g clip-path="url(#od{i})"><g style="--e:{end:.0f}px;animation:roll {2.2 + dn * .35:.2f}s cubic-bezier(.12,.75,.2,1) .4s both">'
+                f'<g style="transform:translateY(0)">{strip}</g></g></g>')
+        x += adv
+        dn += 1
+    label, _ = txt(S, "contributions in the last year", 30, W / 2, base + 52, "#e6edf3", 0, "m")
+    lt, lw = txt(MB, "LATEST", 11, 0, 0, GREY, 3)
+    line = f'{latest["msg"]}  /  {latest["repo"]}  /  {dt.date.fromisoformat(latest["date"]).strftime("%d %b %Y")}'
+    lm, lmw = txt(M, line, 14, 0, 0, SOFT)
+    total = lw + 16 + lmw
+    lx = W / 2 - total / 2
+    latest_svg = (f'<g transform="translate({lx:.0f} {base + 96})">{lt}<g transform="translate({lw + 16:.0f} 0)">{lm}</g></g>')
+    centre = (f'<ellipse cx="{W / 2}" cy="{base + 10}" rx="470" ry="190" fill="url(#plate)"/>'
+              f'{clips and ""}<g style="animation:fadein .8s ease-out .2s both">{odo}</g>'
+              f'<g style="animation:fadein .8s ease-out 1.6s both">{label}</g><g style="animation:fadein .8s ease-out 2.4s both">{latest_svg}</g>')
+    hud = (txt(MB, "SCENE 05  /  THE NUMBERS", 12, 28, 34, GREY, 6)[0]
+           + txt(M, "PUBLIC REPOS", 10, W - 28, 34, DIM, 1.5, "r")[0]
+           + txt(MB, "LIVE", 12, W - 28 - M.width("PUBLIC REPOS", 10, 1.5) - 18, 34, WHITE, 3, "r")[0]
+           + f'<circle cx="{W - 28 - M.width("PUBLIC REPOS", 10, 1.5) - 18 - MB.width("LIVE", 12, 3) - 10:.0f}" cy="30" r="3.6" fill="#ff4b4b" style="animation:breathe 1.6s ease-in-out infinite"/>'
+           + txt(M, f"{len(msgs)} REAL COMMIT MESSAGES  /  UPDATED {d['built']}", 10, W - 28, H - 22, "#484f58", 1.5, "r")[0])
+    gdef, _ = grain_defs()
+    vdef, vig = vignette(W, H, .75)
+    defs = (gdef + vdef + clips +
+            '<linearGradient id="trail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b949e" stop-opacity="0"/><stop offset=".7" stop-color="#9aa4ae" stop-opacity=".55"/><stop offset="1" stop-color="#e6edf3" stop-opacity=".9"/></linearGradient>'
+            '<radialGradient id="plate"><stop offset="0" stop-color="#050506" stop-opacity=".97"/><stop offset=".6" stop-color="#050506" stop-opacity=".85"/><stop offset="1" stop-color="#050506" stop-opacity="0"/></radialGradient>'
+            f'<linearGradient id="chrome" gradientUnits="userSpaceOnUse" x1="0" y1="{base - ch}" x2="0" y2="{base}"><stop offset="0" stop-color="#ffffff"/><stop offset=".48" stop-color="#e8ecf0"/><stop offset=".52" stop-color="#8e969f"/><stop offset="1" stop-color="#d9dee3"/></linearGradient>')
+    css = (embed_font("DMMono-Regular.ttf", used, family) + GRAIN_CSS +
+           f"@keyframes fall{{from{{transform:translateY(var(--h))}}to{{transform:translateY({H + 30}px)}}}}"
+           "@keyframes roll{from{transform:translateY(0)}to{transform:translateY(var(--e))}}"
+           "@keyframes fadein{from{opacity:0}to{opacity:1}}"
+           "@keyframes breathe{0%,100%{opacity:.35}50%{opacity:1}}"
+           "@keyframes bolt{0%,86%,100%{opacity:0}87%{opacity:.22}88%{opacity:0}89.5%{opacity:.12}92%{opacity:0}}")
+    body = (f'<rect width="{W}" height="{H}" fill="#050506"/><g>{cols}</g>{centre}{hud}'
+            f'<rect width="{W}" height="{H}" fill="#dfefff" style="animation:bolt 11s linear 4s infinite" opacity="0"/>{vig}{grain_layer(W, H, .05)}')
+    return doc(W, H, body, defs, css, f"Commit rain: {n:,} contributions in the last year, latest commit {latest['msg']}")
+
+
 # ---------------------------------------------------------------------------- run
 def main():
     if sys.argv[1:] == ["data"]:
@@ -436,6 +523,7 @@ def main():
     print("drawing assets/cine from data built", d["built"])
     save("credits.svg", credits(d))
     save("holo.svg", holo(d))
+    save("rain.svg", rain(d))
 
 
 if __name__ == "__main__":

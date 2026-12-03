@@ -1505,22 +1505,17 @@
   },
   {
    "repo": "pdfedit",
-   "msg": "docs: identity document check on hold",
-   "date": "2026-11-28"
-  },
-  {
-   "repo": "pdfedit",
    "msg": "feat(image): drag text to move it",
    "date": "2026-11-28"
   },
   {
    "repo": "pdfedit",
-   "msg": "feat(image): find small labels, read mixed-script lines an",
+   "msg": "feat(image): find small labels, read",
    "date": "2026-11-28"
   },
   {
    "repo": "pdfedit",
-   "msg": "fix(image): make it obvious which field changes the pictur",
+   "msg": "fix(image): make it obvious which field",
    "date": "2026-11-28"
   },
   {
@@ -1535,202 +1530,52 @@
   },
   {
    "repo": "pdfedit",
-   "msg": "test(device): retry the screen dump on a busy phone",
+   "msg": "test(device): retry the screen dump on a busy",
    "date": "2026-11-28"
   },
   {
    "repo": "pdfedit",
-   "msg": "fix(image): whole lines are boxed and digits read reliably",
+   "msg": "fix(image): whole lines are boxed and digits",
    "date": "2026-11-28"
   },
   {
    "repo": "pdfedit",
-   "msg": "fix(image): show the whole picture when drawing a new text",
+   "msg": "fix(image): show the whole picture when",
    "date": "2026-11-28"
   },
   {
    "repo": "pdfedit",
-   "msg": "feat(shell): finish sheet, drafts, sample, thumbnails, new",
+   "msg": "feat(shell): finish sheet, drafts, sample",
    "date": "2026-11-28"
   },
   {
    "repo": "pdfedit",
-   "msg": "feat(viewer): real font preview and picker, overflow fit, ",
+   "msg": "feat(viewer): real font preview and picker",
    "date": "2026-11-28"
   },
   {
    "repo": "pdfedit",
-   "msg": "feat(image): edit the text inside pictures with matched fo",
+   "msg": "feat(image): edit the text inside pictures",
    "date": "2026-11-28"
   },
   {
    "repo": "pdfedit",
-   "msg": "feat(engine): real preview fonts, size-limited export, dra",
+   "msg": "feat(engine): real preview fonts",
    "date": "2026-11-28"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "docs: build plan from the research round",
-   "date": "2026-11-28"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "feat: contracts for faithful typing previews, size-limited",
-   "date": "2026-11-28"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "test(phone): device checklist and phone browser tests",
-   "date": "2026-11-28"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "feat(phone): type directly in the tapped line with one too",
-   "date": "2026-11-28"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "fix(text): every box groups, edits and re-edits cleanly; s",
-   "date": "2026-11-28"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "docs: handoff for the phone fixes and next work",
-   "date": "2026-11-28"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "test(device): drive the app with real touches on an Androi",
-   "date": "2026-11-28"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "docs: keep owner-restricted PDFs editable with a warning",
-   "date": "2026-11-28"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "docs: record summary email and secret-scan result",
-   "date": "2026-11-27"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "docs: mark the live link",
-   "date": "2026-11-27"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "docs: handoff for the live release",
-   "date": "2026-11-27"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "fix(deploy): stop Cloudflare injecting scripts into the pa",
-   "date": "2026-11-27"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "fix(text): spacing, layered and mixed-style fidelity, read",
-   "date": "2026-11-27"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "docs: describe features and limits",
-   "date": "2026-11-27"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "fix(viewer): keep a tap made while a change is saving",
-   "date": "2026-11-27"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "test: desktop and back-navigation browser tests",
-   "date": "2026-11-27"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "fix(shell): desktop and back-navigation fixes, restriction",
-   "date": "2026-11-27"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "fix(ocr): better mixed-language detection and pinned recog",
-   "date": "2026-11-27"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "fix(ops): guard hostile documents and keep list box highli",
-   "date": "2026-11-27"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "fix(engine): cap content parser nesting",
-   "date": "2026-11-27"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "fix(engine): restart a crashed or hung worker and replay t",
-   "date": "2026-11-27"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "fix(phone): landscape and 320px editor layout, dark swatch",
-   "date": "2026-11-27"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "docs: record Cloudflare Pages project and domain",
-   "date": "2026-11-27"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "fix(engine): record an undo step only when the document ch",
-   "date": "2026-11-27"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "feat(ocr): in-browser recognition and native-looking edits",
-   "date": "2026-11-27"
-  },
-  {
-   "repo": "pdfedit",
-   "msg": "docs: handoff status for text and tests",
-   "date": "2026-11-27"
   },
   {
    "repo": "ResumeDeck",
-   "msg": "Handoff: correct guide word count",
+   "msg": "Expand 33 guides with interview prep and",
    "date": "2026-11-25"
   },
   {
    "repo": "ResumeDeck",
-   "msg": "Expand 33 guides with interview prep and process sections ",
+   "msg": "Expand all 50 guides with extra sections and",
    "date": "2026-11-25"
   },
   {
    "repo": "ResumeDeck",
-   "msg": "Expand guides with worked examples (round 2), update hando",
-   "date": "2026-11-25"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "Expand all 50 guides with extra sections and FAQs (round 1",
-   "date": "2026-11-25"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "Handoff: SEO guides deployed, sitemap submitted to Search ",
-   "date": "2026-11-25"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "Link guides from home and footer, add crawlable home text,",
-   "date": "2026-11-25"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "Add 11 guides on job search, cover letters and sharing",
+   "msg": "Add 11 guides on job search, cover letters",
    "date": "2026-11-25"
   },
   {
@@ -1740,17 +1585,17 @@
   },
   {
    "repo": "ResumeDeck",
-   "msg": "Add 8 guides on resume sections and bullet points",
+   "msg": "Add 8 guides on resume sections and bullet",
    "date": "2026-11-25"
   },
   {
    "repo": "ResumeDeck",
-   "msg": "Add 18 guides: ATS basics and fresher resume basics",
+   "msg": "Add 18 guides: ATS basics and fresher resume",
    "date": "2026-11-25"
   },
   {
    "repo": "ResumeDeck",
-   "msg": "Add static SEO guide generator and generated sitemap",
+   "msg": "Add static SEO guide generator and generated",
    "date": "2026-11-25"
   },
   {
@@ -1760,7 +1605,7 @@
   },
   {
    "repo": "ResumeDeck",
-   "msg": "/laksh-mu now uses the app view with the Masters' Union te",
+   "msg": "/laksh-mu now uses the app view with the",
    "date": "2026-11-25"
   },
   {
@@ -1775,157 +1620,47 @@
   },
   {
    "repo": "ResumeDeck",
-   "msg": "Resume: add Bestow internship (ongoing), keep freelancing ",
+   "msg": "Resume: add Bestow internship (ongoing), keep",
    "date": "2026-11-25"
   },
   {
    "repo": "TheRealLaksh",
-   "msg": "Refresh project cards: Portfolio, ResumeDeck, Namma Space,",
+   "msg": "Refresh project cards: Portfolio, ResumeDeck",
    "date": "2026-11-25"
   },
   {
    "repo": "TheRealLaksh",
-   "msg": "Add a Now section and refresh the About text and hero role",
+   "msg": "Add a Now section and refresh the About text",
    "date": "2026-11-25"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "CI: deploy to Cloudflare on main once the secrets exist",
-   "date": "2026-11-24"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "HANDOFF: rename follow-ups",
-   "date": "2026-11-24"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "Tests: read saved data defensively while autosave is still",
-   "date": "2026-11-24"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "ResumeDeck: custom domains, docs, import hardening",
-   "date": "2026-11-24"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "Rename Profiley to ResumeDeck, host on Cloudflare, new sha",
-   "date": "2026-11-24"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "Add Playwright tests and a CI workflow",
-   "date": "2026-11-24"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "HANDOFF: Firebase project deleted, laksh doc copied",
-   "date": "2026-11-24"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "Serve the share API from profiley-api.lakshpradhwani.com",
-   "date": "2026-11-24"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "Move share links from Firebase to the Cloudflare API; add ",
-   "date": "2026-11-24"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "Add the share-link API: Cloudflare Worker + D1",
-   "date": "2026-11-24"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "Add share link expiry, a My links list and proposed Firest",
-   "date": "2026-11-24"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "Add a free ATS keyword gap check to the Review tab",
-   "date": "2026-11-24"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "Add multiple saved resumes and a backup reminder",
-   "date": "2026-11-24"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "HANDOFF: /laksh-mu and ShiftsDeal role update",
-   "date": "2026-11-24"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "Add /laksh-mu: resume in the Masters' Union format with br",
-   "date": "2026-11-24"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "Add SEO listings and brand tech collaborations to the Shif",
-   "date": "2026-11-24"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "HANDOFF: Unified Mentor number skipped",
-   "date": "2026-11-24"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "Add Calibridge Lighthouse result to the /laksh resume",
-   "date": "2026-11-24"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "Per-path canonical and noindex for shared resumes; /laksh ",
-   "date": "2026-11-24"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "Add JSON-LD, og:site_name and image details; drop stale ye",
-   "date": "2026-11-24"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "Add a real sitemap.xml and block /api/ in robots.txt",
-   "date": "2026-11-24"
   },
   {
    "repo": "Portfolio-V1",
-   "msg": "Rename Profiley to ResumeDeck (new address, repo name and ",
+   "msg": "Rename Profiley to ResumeDeck (new address",
    "date": "2026-11-24"
   },
   {
    "repo": "TheRealLaksh",
-   "msg": "Rename Profiley-Resume-Builder to ResumeDeck in the projec",
+   "msg": "Rename Profiley-Resume-Builder to ResumeDeck",
    "date": "2026-11-24"
   },
   {
    "repo": "fetchathon-3-agent",
-   "msg": "Add a Weather Agent, show which agents answered, fix dupli",
+   "msg": "Add a Weather Agent, show which agents",
    "date": "2026-10-24"
   },
   {
    "repo": "fetchathon-3-agent",
-   "msg": "Speed, memory, Hindi and a grounded explanation for the fr",
+   "msg": "Speed, memory, Hindi and a grounded",
    "date": "2026-10-24"
   },
   {
    "repo": "fetchathon-3-agent",
-   "msg": "Add screen-recorded demo video tooling, shotlist and hando",
+   "msg": "Add screen-recorded video brief (replaces the",
    "date": "2026-10-24"
   },
   {
    "repo": "fetchathon-3-agent",
-   "msg": "Add screen-recorded video brief (replaces the motion-graph",
-   "date": "2026-10-24"
-  },
-  {
-   "repo": "fetchathon-3-agent",
-   "msg": "README: list all three Agentverse profile links in the sub",
+   "msg": "README: list all three Agentverse profile",
    "date": "2026-10-24"
   },
   {
@@ -1935,32 +1670,27 @@
   },
   {
    "repo": "fetchathon-3-agent",
-   "msg": "Add start and stop scripts for the three agents",
+   "msg": "Add start and stop scripts for the three",
    "date": "2026-10-24"
   },
   {
    "repo": "fetchathon-3-agent",
-   "msg": "Record README redesign in handoff",
+   "msg": "README: branded architecture image instead of",
    "date": "2026-10-24"
   },
   {
    "repo": "fetchathon-3-agent",
-   "msg": "README: branded architecture image instead of the mermaid ",
+   "msg": "README: agents as readable blocks instead of",
    "date": "2026-10-24"
   },
   {
    "repo": "fetchathon-3-agent",
-   "msg": "README: agents as readable blocks instead of a wide table",
+   "msg": "README: centered hero, at-a-glance block",
    "date": "2026-10-24"
   },
   {
    "repo": "fetchathon-3-agent",
-   "msg": "README: centered hero, at-a-glance block, answer image, ar",
-   "date": "2026-10-24"
-  },
-  {
-   "repo": "fetchathon-3-agent",
-   "msg": "README review fixes: badges in agent READMEs, run and test",
+   "msg": "README review fixes: badges in agent READMEs",
    "date": "2026-10-24"
   },
   {
@@ -1970,113 +1700,8 @@
   },
   {
    "repo": "fetchathon-3-agent",
-   "msg": "Add submission docs: README, write-up, video script, check",
+   "msg": "Add submission docs: README, write-up, video",
    "date": "2026-10-24"
-  },
-  {
-   "repo": "fetchathon-3-agent",
-   "msg": "Add profile picture and banner, log incoming messages, rec",
-   "date": "2026-10-24"
-  },
-  {
-   "repo": "fetchathon-3-agent",
-   "msg": "Handle ASI:One prose card taps and typed load-plan request",
-   "date": "2026-10-24"
-  },
-  {
-   "repo": "fetchathon-3-agent",
-   "msg": "Add interactive card, load planner and offline self-tests",
-   "date": "2026-10-24"
-  },
-  {
-   "repo": "fetchathon-3-agent",
-   "msg": "Add offline fallbacks: saved price snapshot and estimated ",
-   "date": "2026-10-24"
-  },
-  {
-   "repo": "fetchathon-3-agent",
-   "msg": "Source the cost assumptions, add chat overrides and SOURCE",
-   "date": "2026-10-24"
-  },
-  {
-   "repo": "fetchathon-3-agent",
-   "msg": "Record cache warm-up and test results",
-   "date": "2026-10-24"
-  },
-  {
-   "repo": "fetchathon-3-agent",
-   "msg": "Add geocode cache warm-up script",
-   "date": "2026-10-24"
-  },
-  {
-   "repo": "fetchathon-3-agent",
-   "msg": "Fix reply wording for buyer mode and plural; record profil",
-   "date": "2026-10-24"
-  },
-  {
-   "repo": "fetchathon-3-agent",
-   "msg": "Record end-to-end ASI:One success in handoff",
-   "date": "2026-10-24"
-  },
-  {
-   "repo": "fetchathon-3-agent",
-   "msg": "Add front ASI:One agent, net-price ranking and chat test; ",
-   "date": "2026-10-24"
-  },
-  {
-   "repo": "fetchathon-3-agent",
-   "msg": "Add Price and Logistics agents with local end-to-end test",
-   "date": "2026-10-24"
-  },
-  {
-   "repo": "fetchathon-3-agent",
-   "msg": "Retry mandi price fetch on timeout; record verified fresh ",
-   "date": "2026-10-24"
-  },
-  {
-   "repo": "fetchathon-3-agent",
-   "msg": "Add Mandi Net-Price Desk core: geocode, OSRM route, net-pr",
-   "date": "2026-10-24"
-  },
-  {
-   "repo": "fetchathon-3-agent",
-   "msg": "Handoff: ASI:One chat leg verified end to end, test agent ",
-   "date": "2026-10-23"
-  },
-  {
-   "repo": "fetchathon-3-agent",
-   "msg": "Fix template: endpoint overrides mailbox, set only one",
-   "date": "2026-10-23"
-  },
-  {
-   "repo": "fetchathon-3-agent",
-   "msg": "Fix ASI:One API key URL and update handoff status",
-   "date": "2026-10-23"
-  },
-  {
-   "repo": "fetchathon-3-agent",
-   "msg": "Add working Sun-expert chat agent template (ASI:One compat",
-   "date": "2026-10-23"
-  },
-  {
-   "repo": "fetchathon-3-agent",
-   "msg": "Add HANDOFF.md and its automation (stop hook, pre-commit r",
-   "date": "2026-10-23"
-  },
-  {
-   "repo": "fetchathon-3-agent",
-   "msg": "Add README with required badges, gitignore, env example an",
-   "date": "2026-10-23"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "HANDOFF: refresh auto block",
-   "date": "2026-10-18"
-  },
-  {
-   "repo": "ResumeDeck",
-   "msg": "HANDOFF: /laksh is live",
-   "date": "2026-10-18"
   },
   {
    "repo": "Portfolio-V1",
@@ -2085,8 +1710,383 @@
   },
   {
    "repo": "Portfolio-V1",
-   "msg": "Add README media: animated SVGs, recording, screenshots",
+   "msg": "Add README media: animated SVGs, recording",
    "date": "2026-10-18"
+  },
+  {
+   "repo": "Portfolio-V1",
+   "msg": "Fix empty chat bubbles and the Contacts chip",
+   "date": "2026-10-18"
+  },
+  {
+   "repo": "Portfolio-V1",
+   "msg": "Collapse doubled slashes in the chat API URL",
+   "date": "2026-10-17"
+  },
+  {
+   "repo": "Portfolio-V1",
+   "msg": "Fix double slash in the chat API URL",
+   "date": "2026-10-17"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Show eight project cards: add CaliBridge and",
+   "date": "2026-10-17"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Remove Masters' Union from the career timeline",
+   "date": "2026-10-17"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Add GSAP, Framer Motion and Razorpay to the",
+   "date": "2026-10-17"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Add Bestow to the journey, About text and",
+   "date": "2026-10-17"
+  },
+  {
+   "repo": "Vaultara-GovDoc",
+   "msg": "Refresh a stale ID token and keep owned",
+   "date": "2026-10-16"
+  },
+  {
+   "repo": "Vaultara-GovDoc",
+   "msg": "Add Vercel config with build-time Firebase",
+   "date": "2026-10-16"
+  },
+  {
+   "repo": "Vaultara-GovDoc",
+   "msg": "Replace inline onclick handlers with listeners",
+   "date": "2026-10-16"
+  },
+  {
+   "repo": "Vaultara-GovDoc",
+   "msg": "Note that the redesign is pushed",
+   "date": "2026-10-16"
+  },
+  {
+   "repo": "Vaultara-GovDoc",
+   "msg": "Add landing page with animated hero background",
+   "date": "2026-10-16"
+  },
+  {
+   "repo": "Vaultara-GovDoc",
+   "msg": "Redesign profile and activity screens",
+   "date": "2026-10-16"
+  },
+  {
+   "repo": "Vaultara-GovDoc",
+   "msg": "Redesign upload and share screens",
+   "date": "2026-10-16"
+  },
+  {
+   "repo": "Vaultara-GovDoc",
+   "msg": "Redesign the vault dashboard",
+   "date": "2026-10-16"
+  },
+  {
+   "repo": "Vaultara-GovDoc",
+   "msg": "Redesign sign in as one form with a",
+   "date": "2026-10-16"
+  },
+  {
+   "repo": "Vaultara-GovDoc",
+   "msg": "Add toast, confirm dialog, inline status and",
+   "date": "2026-10-16"
+  },
+  {
+   "repo": "Vaultara-GovDoc",
+   "msg": "Add warm paper design system, self-hosted",
+   "date": "2026-10-16"
+  },
+  {
+   "repo": "Vaultara-GovDoc",
+   "msg": "Validate uploads and strengthen registration",
+   "date": "2026-10-16"
+  },
+  {
+   "repo": "Portfolio-V1",
+   "msg": "Show current role, study and Delhi NCR in the",
+   "date": "2026-10-14"
+  },
+  {
+   "repo": "Portfolio-V1",
+   "msg": "Update the About bio with current role, study",
+   "date": "2026-10-14"
+  },
+  {
+   "repo": "Portfolio-V1",
+   "msg": "Add a skip link and fix nested controls and",
+   "date": "2026-10-14"
+  },
+  {
+   "repo": "Portfolio-V1",
+   "msg": "Raise text contrast on the Hire page to WCAG",
+   "date": "2026-10-14"
+  },
+  {
+   "repo": "Portfolio-V1",
+   "msg": "Respect the reduced-motion setting",
+   "date": "2026-10-14"
+  },
+  {
+   "repo": "Portfolio-V1",
+   "msg": "Skip the preloader on /hire and for",
+   "date": "2026-10-14"
+  },
+  {
+   "repo": "Helios-Music-Player",
+   "msg": "Use music.lakshpradhwani.com as the canonical",
+   "date": "2026-10-09"
+  },
+  {
+   "repo": "Helios-Music-Player",
+   "msg": "Redesign Helios: new brand, landing page and",
+   "date": "2026-10-09"
+  },
+  {
+   "repo": "Callender-Events",
+   "msg": "Add vercel.json: same headers and caching as",
+   "date": "2026-10-09"
+  },
+  {
+   "repo": "Callender-Events",
+   "msg": "Redraw the Calibridge logo: an arch of days",
+   "date": "2026-10-09"
+  },
+  {
+   "repo": "Callender-Events",
+   "msg": "Repeating-event exceptions, weekday repeats",
+   "date": "2026-10-09"
+  },
+  {
+   "repo": "Callender-Events",
+   "msg": "Rebuild Calibridge as a typed, tested",
+   "date": "2026-10-09"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Link the new website from the README badges",
+   "date": "2026-10-08"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Add a website badge to the link badges",
+   "date": "2026-10-08"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Replace the About text and floating globe",
+   "date": "2026-10-08"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Add an About card generator with typed text",
+   "date": "2026-10-08"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Refresh graphics: six project cards",
+   "date": "2026-10-08"
+  },
+  {
+   "repo": "Kalavrndam",
+   "msg": "Update 02-Gallery.jsx",
+   "date": "2026-01-29"
+  },
+  {
+   "repo": "Kalavrndam",
+   "msg": "Create package-lock.json",
+   "date": "2026-01-28"
+  },
+  {
+   "repo": "Kalavrndam",
+   "msg": "first commit",
+   "date": "2026-01-28"
+  },
+  {
+   "repo": "mp3-downloader",
+   "msg": "Update download-zip.png",
+   "date": "2026-01-07"
+  },
+  {
+   "repo": "mp3-downloader",
+   "msg": "image instructions",
+   "date": "2026-01-07"
+  },
+  {
+   "repo": "mp3-downloader",
+   "msg": "Create repo.png",
+   "date": "2026-01-07"
+  },
+  {
+   "repo": "mp3-downloader",
+   "msg": "Fix formatting issues in README.md",
+   "date": "2026-01-07"
+  },
+  {
+   "repo": "mp3-downloader",
+   "msg": "Create mp3_downloader.py",
+   "date": "2026-01-07"
+  },
+  {
+   "repo": "mercatora",
+   "msg": "home view",
+   "date": "2025-12-20"
+  },
+  {
+   "repo": "mercatora",
+   "msg": "details added",
+   "date": "2025-12-20"
+  },
+  {
+   "repo": "mercatora",
+   "msg": "cart drawer",
+   "date": "2025-12-20"
+  },
+  {
+   "repo": "mercatora",
+   "msg": "cart services",
+   "date": "2025-12-20"
+  },
+  {
+   "repo": "mercatora",
+   "msg": "deploy and firebase ready",
+   "date": "2025-12-20"
+  },
+  {
+   "repo": "mercatora",
+   "msg": "logs added",
+   "date": "2025-12-19"
+  },
+  {
+   "repo": "mercatora",
+   "msg": "Search Working ... MVP Ready",
+   "date": "2025-12-19"
+  },
+  {
+   "repo": "mercatora",
+   "msg": "Catalog Working",
+   "date": "2025-12-19"
+  },
+  {
+   "repo": "mercatora",
+   "msg": "Public Access Ready",
+   "date": "2025-12-15"
+  },
+  {
+   "repo": "mercatora",
+   "msg": "inventory system",
+   "date": "2025-12-15"
+  },
+  {
+   "repo": "mercatora",
+   "msg": "shop services",
+   "date": "2025-12-15"
+  },
+  {
+   "repo": "mercatora",
+   "msg": "layout ready",
+   "date": "2025-12-15"
+  },
+  {
+   "repo": "Indias-Got-Latent",
+   "msg": "Update EpisodePage.jsx",
+   "date": "2025-12-09"
+  },
+  {
+   "repo": "Indias-Got-Latent",
+   "msg": "Auto: update 2025-12-09 17:10:48",
+   "date": "2025-12-09"
+  },
+  {
+   "repo": "Indias-Got-Latent",
+   "msg": "Update showData.js",
+   "date": "2025-12-09"
+  },
+  {
+   "repo": "Indias-Got-Latent",
+   "msg": "Remove DMCA notice and update episode video",
+   "date": "2025-12-09"
+  },
+  {
+   "repo": "Indias-Got-Latent",
+   "msg": "Update video URLs for episodes 9-12",
+   "date": "2025-12-09"
+  },
+  {
+   "repo": "Indias-Got-Latent",
+   "msg": "Refactor episode navigation and filtering UI",
+   "date": "2025-12-09"
+  },
+  {
+   "repo": "Indias-Got-Latent",
+   "msg": "Constrain sticker position to top-right",
+   "date": "2025-12-09"
+  },
+  {
+   "repo": "Indias-Got-Latent",
+   "msg": "Auto: update 2025-12-09 16:00:45",
+   "date": "2025-12-09"
+  },
+  {
+   "repo": "Indias-Got-Latent",
+   "msg": "Add samay.jpg image to assets",
+   "date": "2025-12-09"
+  },
+  {
+   "repo": "Indias-Got-Latent",
+   "msg": "Update play button icons and styles in",
+   "date": "2025-12-09"
+  },
+  {
+   "repo": "Indias-Got-Latent",
+   "msg": "Auto: update 2025-12-09 15:30:40",
+   "date": "2025-12-09"
+  },
+  {
+   "repo": "Indias-Got-Latent",
+   "msg": "Revamp mobile UI and navigation for improved",
+   "date": "2025-12-09"
+  },
+  {
+   "repo": "stranger-things",
+   "msg": "Remove social media links from footer sections",
+   "date": "2025-12-09"
+  },
+  {
+   "repo": "Callender-Events",
+   "msg": "Auto: updated files -> index.html",
+   "date": "2025-12-06"
+  },
+  {
+   "repo": "Callender-Events",
+   "msg": "Auto: updated files ->",
+   "date": "2025-12-06"
+  },
+  {
+   "repo": "Callender-Events",
+   "msg": "Update index.html",
+   "date": "2025-12-03"
+  },
+  {
+   "repo": "stranger-things",
+   "msg": "Auto: updated files -> js/player.js",
+   "date": "2025-12-01"
+  },
+  {
+   "repo": "stranger-things",
+   "msg": "fix player",
+   "date": "2025-11-29"
+  },
+  {
+   "repo": "stranger-things",
+   "msg": "Auto: updated files -> css/player.css",
+   "date": "2025-11-29"
   }
  ]
 }
