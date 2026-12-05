@@ -15,7 +15,7 @@
 <a href="https://github.com/TheRealLaksh/ResumeDeck" title="ResumeDeck: resumedeck.lakshpradhwani.com"><img src="assets/cine/screen-resumedeck.webp" alt="ResumeDeck, live: free ATS resume builder with live preview, ATS check, text PDF and share links" width="49%"></a>
 <a href="https://github.com/TheRealLaksh/namma-space-r1" title="Namma Space: namma-space-claudus.pages.dev"><img src="assets/cine/screen-namma.webp" alt="Namma Space, live: Techfest IIT Bombay 2026 entry that turns a phone video into a walkable 3D twin" width="49%"></a>
 <a href="https://qrart.lakshpradhwani.com" title="QR Art: qrart.lakshpradhwani.com"><img src="assets/cine/screen-qrart.webp" alt="QR Art, live: blends any picture into a QR code that still scans, in the browser" width="49%"></a>
-<a href="https://github.com/TheRealLaksh/Vaultara-GovDoc" title="Vaultara: vaultara-five.vercel.app"><img src="assets/cine/screen-vaultara.webp" alt="Vaultara, live: privacy-first gov-tech to store, manage and share citizen documents" width="49%"></a>
+<a href="https://github.com/TheRealLaksh/pdfedit" title="PDFEdit: pdfedit.lakshpradhwani.com"><img src="assets/cine/screen-pdfedit.webp" alt="PDFEdit, live: retype the text of any PDF in any script, right in the browser, keeping its font; nothing is uploaded" width="49%"></a>
 <a href="https://github.com/TheRealLaksh/Helios-Music-Player" title="Helios: musicplayerlaksh.netlify.app"><img src="assets/cine/screen-helios.webp" alt="Helios, live: lightweight music player with smooth controls and an animated UI" width="49%"></a>
 
 <img src="assets/cine/scene-now.svg" alt="Scene 03: now" width="100%">
