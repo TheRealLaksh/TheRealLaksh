@@ -1,4 +1,4 @@
-"""QR Art card, reshot 3 Dec 2026 (shot list format: see the top of scripts/screens.py). The story needs real typing, a real
+"""QR Art card, reshot 3 Dec 2026 and again 6 Dec 2026 (shot list format: see the top of scripts/screens.py). The story needs real typing, a real
 drop and a slider moved frame by frame, so this card films itself with film(page): 85 frames, 7.1 s, every frame the live site at
 https://qrart.lakshpradhwani.com doing the real thing.
 
@@ -9,7 +9,10 @@ https://qrart.lakshpradhwani.com doing the real thing.
            pushes in under the overlay, then "Picture strength" goes 0 -> 78 and the picture blends into the code
   step 3   the page scrolls to the chips and the camera pulls back; six real clicks: Bold, Mono, Ocean, Sunset, Forest, Soft.
            The camera pushes in during Mono and out during Forest, so every click lands with the camera at rest.
-The end state equals the poster state and the camera is already at rest on it, so the loop has no seam.
+  step 4   (6 Dec) the page scrolls down to the Frame options (the code stays in view beside them): Frame "Stamp", the caption
+           "Scan me" typed key by key (the stamp's own caption follows, in capitals), then Frame "Card" again and back up.
+The end state equals the poster state and the camera is already at rest on it, so the loop has no seam. (The caption field keeps its
+text, but the Card frame does not draw it and the poster pose does not show the field.)
 
 Pacing (measured, not guessed): a frame takes about 0.15 to 0.5 s to shoot but plays for 1/12 s, so anything the site animated by
 itself would run 2 to 5 times too fast. The site animates nothing visible (the code is drawn on a canvas in one go; its "Scans" check
@@ -36,6 +39,7 @@ URL = "https://qrart.lakshpradhwani.com"
 TITLE = "QR Art"
 DESC = "Blends any picture into a QR code that still scans. Six styles, made in the browser, nothing uploaded."
 PREP = None
+QUALITY = 52                 # this card only (screens.py default is 60): fine dots compress badly, this keeps it under 1.5 MB
 SHOTS = []   # unused: film(page) below shoots this card
 
 FPS = 12
@@ -45,8 +49,9 @@ DISSOLVE = 3                 # last frames dissolve into the first (the camera i
 LINK = "lakshpradhwani.com"  # the site adds https:// itself; Laksh's own site
 ART_NAME = "sun-and-waves.png"
 STYLES = ["bold", "mono", "ocean", "sunset", "forest", "soft"]
-S_STEP3, S_STEP12 = 690, 350  # page scroll (css px) that frames step 3 (style chips) and steps 1-2 (link, picture)
-STYLE_FRAMES = 7
+S_STEP3, S_STEP12, S_STEP4 = 690, 350, 1560  # page scroll (css px) that frames step 3 (style chips), steps 1-2 (link, picture), step 4 (frame)
+STYLE_FRAMES = 6
+CAPTION = "Scan me"
 
 
 # ---------------------------------------------------------------------------- the picture (made here, never a real photo)
@@ -191,6 +196,12 @@ def build_plan():
     add(9, "scroll")         # scroll to step 3, camera pulls back
     for i, s in enumerate(STYLES):                  # the last style (Soft) is the poster again: a short rest, then the loop
         add(STYLE_FRAMES if i < len(STYLES) - 1 else 4, "style", preset=s)
+    add(7, "down")           # scroll to the Frame options
+    add(5, "stamp")          # Frame: Stamp
+    add(8, "caption")        # the caption is typed (4 keys groups), then a short hold
+    add(5, "card")           # Frame: Card again
+    add(7, "up")             # back to step 3: the poster
+    add(3, "rest")
     return plan
 
 
@@ -222,16 +233,18 @@ def film(page):
 
     # page scroll: poster at step 3, up to steps 1-2 while starting over, back down to step 3 after the picture is in
     scroll = Curve([(0, S_STEP3), (start["reset"], S_STEP3), (end("reset") + 1, S_STEP12), (start["scroll"], S_STEP12),
-                    (end("scroll"), S_STEP3), (n - 1, S_STEP3)])
+                    (end("scroll"), S_STEP3), (end("style"), S_STEP3), (end("down"), S_STEP4), (end("card"), S_STEP4),
+                    (end("up"), S_STEP3), (n - 1, S_STEP3)])
     # camera: (frame, zoom, right edge of the window in css px, centre y). The wide poses keep the chips and the code in
-    # frame with the left edge clear of the text; "macro" (zoom 1.64+, right edge 1280) crops at x >= 500, just right of the
-    # editor column, so no half-cut word is in frame and the code fills the frame height. The push in to macro happens under
-    # the drop overlay. The pull back to the poster pose finishes before the last frames, so the loop seam is the same shot.
+    # frame with the left edge clear of the text (the drop overlay is shown in a wide pose, so its caption is whole); "macro" (zoom 1.64+, right edge 1280) crops at x >= 500, just right of the
+    # editor column, so no half-cut word is in frame and the code fills the frame height. The push in to macro happens just after
+    # the drop. The pull back to the poster pose finishes before the last frames, so the loop seam is the same shot.
     s0 = start["style"]                  # every style click lands while the camera is at rest (push in during Mono, pull back during Forest)
     keys = [(0, 1.25, 1118, 338), (start["reset"], 1.25, 1118, 338.5), (start["type"], 1.25, 1118, 339.5),
-            (end("plain"), 1.252, 1118, 339.5), (start["drop"], 1.64, 1280, 331), (end("sweep"), 1.70, 1280, 331),
-            (end("scroll"), 1.25, 1118, 338), (s0 + 7, 1.255, 1118, 338), (s0 + 13, 1.64, 1280, 331),
-            (s0 + 28, 1.70, 1280, 331), (s0 + 34, 1.25, 1118, 338), (n - 1, 1.25, 1118, 338)]
+            (start["drop"], 1.252, 1118, 339.5), (start["sweep"] + 3, 1.64, 1280, 331), (end("sweep"), 1.70, 1280, 331),
+            (end("scroll"), 1.25, 1118, 338), (s0 + 6, 1.255, 1118, 338), (s0 + 11, 1.64, 1280, 331),
+            (s0 + 24, 1.70, 1280, 331), (s0 + 30, 1.25, 1118, 338), (end("style"), 1.25, 1118, 338),
+            (end("down"), 1.25, 1118, 310), (start["up"], 1.25, 1118, 310), (end("up"), 1.25, 1118, 338), (n - 1, 1.25, 1118, 338)]
     zc = Curve([(f, math.log(z)) for f, z, _, _ in keys])
     xc = Curve([(f, x) for f, _, x, _ in keys])
     yc = Curve([(f, y) for f, _, _, y in keys])
@@ -273,7 +286,15 @@ def film(page):
         elif name == "style" and k == 0:
             page.locator(f'#presets button[data-preset="{p["preset"]}"]').click(timeout=4000)
             prev = sig
-        r = ready(page, prev, deb)
+        elif name in ("stamp", "card") and k == 0:
+            page.locator(f'button[data-v="{"stamp" if name == "stamp" else "card"}"]').click(timeout=4000)
+            prev = sig
+        elif name == "caption" and k < 4:
+            if k == 0:
+                page.evaluate("document.getElementById('caption').focus({preventScroll: true})")
+            page.keyboard.type(["S", "ca", "n ", "me"][k])
+            prev, deb = sig, True
+        r = ready(page, prev, deb, 600 if name == "caption" else 1800)
         sig = r["sig"]
         log.append((f, name, k, r["chip"], r["changed"], r["overlay"], r["consent"]))
         view = crop(grab(page), *pose)
@@ -284,7 +305,7 @@ def film(page):
         if f % 10 == 0:
             print(f"  frame {f:3d}/{n} {name:<7} chip={r['chip']!r}", flush=True)
     bad = [l for l in log if l[3] not in ("Scans", "Checking") or l[6]
-           or (not l[4] and (l[1] in ("type", "sweep") or (l[1] in ("style", "reset") and l[2] == 0)))
+           or (not l[4] and (l[1] in ("type", "sweep", "caption") or (l[1] in ("style", "reset", "stamp", "card") and l[2] == 0)))
            or (l[1] == "enter" and l[5] != (l[2] in (0, 1, 2)))]
     print("  frames where something is off:", bad if bad else "none", flush=True)
     print("  scan chip per beat:", sorted({(l[1], l[3]) for l in log}), flush=True)
