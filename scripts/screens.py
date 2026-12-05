@@ -50,7 +50,7 @@ VW_PX, VH_PX, DPR = 1280, 720, 2     # real browser viewport
 # scripts/shots/<key>.py. A shot: frames, optional scroll (y or (y0, y1)) with settle (ms), optional inner panel scroll (y0, y1),
 # cam ((zoom0, cx0, cy0), (zoom1, cx1, cy1)) with centres as 0-1 of the viewport, optional keys held during the shot,
 # optional clicks {frame: callable(page)}.
-KEYS = ["portfolio", "resumedeck", "namma", "qrart", "vaultara", "helios"]
+KEYS = ["portfolio", "resumedeck", "namma", "qrart", "pdfedit", "helios"]
 
 
 def load(key):
