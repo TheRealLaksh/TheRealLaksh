@@ -259,7 +259,7 @@ def end_card(key, title, n=20):
     return frames
 
 
-def render(index, key, url, title, desc, views):
+def render(index, key, url, title, desc, views, quality=None):   # quality: a card's own WebP quality (module QUALITY), default QUALITY
     global FADE
     FADE = FADE or title_fade()
     views = list(views)
@@ -282,7 +282,7 @@ def render(index, key, url, title, desc, views):
             compose(v, k, len(views), layers).save(os.path.join(tmp, f"{k:03d}.png"))
         out = os.path.join(OUT, f"screen-{key}.webp")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(tmp, "%03d.png"),
-                        "-c:v", "libwebp_anim", "-lossless", "0", "-q:v", str(QUALITY), "-compression_level", "6", "-loop", "0", out], check=True)
+                        "-c:v", "libwebp_anim", "-lossless", "0", "-q:v", str(quality or QUALITY), "-compression_level", "6", "-loop", "0", out], check=True)
         print(f"  {key:<11} {len(views)} frames  {len(views) / FPS:4.1f}s  {os.path.getsize(out) / 1024:6.0f} KB")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -330,7 +330,7 @@ def record(index, key):
     os.makedirs(d)
     for k, v in enumerate(views):
         v.save(os.path.join(d, f"{k:03d}.jpg"), quality=95)
-    render(index, key, mod.URL, mod.TITLE, mod.DESC, views)  # the lock is already released: composing runs beside other filming
+    render(index, key, mod.URL, mod.TITLE, mod.DESC, views, getattr(mod, "QUALITY", None))  # the lock is already released: composing runs beside other filming
 
 
 def main():
@@ -341,7 +341,7 @@ def main():
             if (not want or key in want) and os.path.isdir(cache_dir(key)):
                 mod = load(key)
                 files = sorted(os.listdir(cache_dir(key)))
-                render(i, key, mod.URL, mod.TITLE, mod.DESC, [Image.open(os.path.join(cache_dir(key), f)).convert("RGB") for f in files])
+                render(i, key, mod.URL, mod.TITLE, mod.DESC, [Image.open(os.path.join(cache_dir(key), f)).convert("RGB") for f in files], getattr(mod, "QUALITY", None))
         return
     for i, key in enumerate(KEYS, 1):
         if want and key not in want:

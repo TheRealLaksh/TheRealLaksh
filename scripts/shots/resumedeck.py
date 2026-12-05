@@ -1,7 +1,8 @@
-"""ResumeDeck card: one continuous take on the live app (no dissolves between shots, only the loop seam).
+"""ResumeDeck card: one continuous take on the live app (no dissolves between shots, only the loop seam). Reshot 6 Dec 2026.
 
-Story: type -> match -> check -> fix -> restyle.
-  1. Open "Personal details" and retype the last word of the name and of the headline: the paper header and the top bar follow every key.
+Story: type on the paper -> match -> check -> fix -> restyle.
+  1. The camera pushes onto the paper and the name and the headline are retyped right there ("click any text to edit": the paper is the
+     editor). The window is placed so it ends where the paper ends: no line of body text is cut at the frame edge.
   2. Review > Keywords: a job post is typed and the keyword-coverage ring reacts to every keyword; the missing one is added with the app's own button.
   3. Review > ATS check: the score settles on a real number and the real "columns get mixed together" problem shows up.
   4. One click on the app's own fix: the paper turns single column and the ring sweeps up and flips to Excellent.
@@ -30,6 +31,7 @@ URL = "https://resumedeck.lakshpradhwani.com"
 TITLE = "ResumeDeck"
 DESC = "Free ATS resume builder for students and freshers: live preview, ATS check, text PDF. No account."
 
+QUALITY = 72          # this card only (screens.py default is 60): dark UI shows WebP mottling at 60
 FPS = 12
 DISSOLVE = 5          # same as screens.py: the last frames melt into the first one
 BUDGET = 0.34         # real seconds spent on each captured frame (film time per frame is 1/12 s)
@@ -80,7 +82,8 @@ JD_REST = ["u, E", "xce", "l a", "nd ", "Git", "."]                       # then
 # A pose is (zoom, left, top) of the visible window in viewport CSS pixels. Anchoring on the top-left keeps the left panel's padding
 # in frame while the camera zooms, so the pull-back never slices the panel.
 W_POSE = (1.0000, 0, 0)               # the whole app (poster frame)
-A_POSE = (1.4545, 0, 0)               # name and headline inputs, with the top bar and the paper header beside them (880 x 495)
+A_POSE = (2.3000, 690, 118)           # the paper's main column (690 to 1246), name and headline on top: starts where the paper's sidebar ends
+                                      # and stops just past the paper's right edge (1233), so no line of text is cut
 B_POSE = (1.8930, 0, 252)             # the review / keyword ring on the left panel, a slice of the paper at the right (676 x 380)
 
 
@@ -190,9 +193,6 @@ def film(page):
         pauses.append(time.perf_counter() - t)
 
     tab = lambda name: page.get_by_role("tab", name=name)
-    name_card = page.get_by_role("button", name="AS Alex Sample")
-    full_name = page.get_by_label("Full name")
-    headline = page.get_by_label("Headline")
     ats_sub = page.get_by_role("button", name="ATS check", exact=True)
     fix = page.get_by_role("button", name="Use a single-column template")
     keywords = page.get_by_role("button", name="Keywords", exact=True)
@@ -213,19 +213,30 @@ def film(page):
             page.mouse.move(x, y)
         acts.setdefault(max(0, f - lead), []).append(go)
 
-    f += 4; hover(name_card); do(click(name_card))           # open Personal details (the camera has started to push in)
-    f += 5; do(click(full_name, dx=.85), press("End"))       # caret at the end of the name
+    paper = lambda text: (lambda: page.evaluate(                       # right end of a text line on the paper (x > 440), css px
+        "(t) => { const el = [...document.querySelectorAll('*')].find(e => e.children.length === 0 && e.textContent.trim() === t"
+        " && e.getBoundingClientRect().x > 440); const b = el.getBoundingClientRect(); return [b.right - 3, b.top + b.height / 2]; }", text))
+
+    def paper_click(text, hover_only=False):
+        def go():
+            x, y = paper(text)()
+            (page.mouse.move if hover_only else page.mouse.click)(x, y)
+        return go
+
+    f += 11; acts.setdefault(f - 2, []).append(paper_click("Alex Sample", hover_only=True))
+    do(paper_click("Alex Sample"), press("End"))             # click the name on the paper itself: the caret is in it
     f += 1; do(press("Backspace", 3))
     f += 1; do(press("Backspace", 3))                        # "Alex " is left
     for ch in "Sample":                                      # retype the last name, one key per frame
         f += 1; do(typ(ch))
-    f += 1; do(click(headline, dx=.9), press("End"))
+    f += 2; acts.setdefault(f - 1, []).append(paper_click("Computer Science Student", hover_only=True))
+    do(paper_click("Computer Science Student"), press("End"))
     f += 1; do(press("Backspace", 4))
     f += 1; do(press("Backspace", 3))                        # "Computer Science " is left
     f += 1; do(typ("Stu"))
     f += 1; do(typ("den"))
     f += 1; do(typ("t"))
-    f += 3                                                   # let the result sit for a moment
+    f += 5                                                   # let the result sit for a moment
     t_review = f
     hover(tab("Review")); do(click(tab("Review")), click(keywords))   # Review opens straight on the Keywords sub-tab (the camera starts moving down)
     f += 1; do(click(page.locator("textarea").first, dx=.3, dy=.3))
@@ -258,7 +269,7 @@ def film(page):
     total = f + 1
 
     camera = make_camera([                                   # keyframes; equal neighbours make a perfectly still hold
-        (0, W_POSE), (3, W_POSE), (11, A_POSE), (t_review, A_POSE), (t_review + 8, B_POSE),
+        (0, W_POSE), (3, W_POSE), (11, A_POSE), (t_review, A_POSE), (t_review + 9, B_POSE),
         (t_design, B_POSE), (t_design + 8, W_POSE), (total - 1, W_POSE),
     ])
 
