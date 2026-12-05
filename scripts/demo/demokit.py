@@ -194,14 +194,16 @@ class Demo:
         """Glide the pointer to a locator (its centre) or an (x, y) point on a gently curved, eased path."""
         x1, y1 = self._target(target)
         x0, y0 = self.pos
-        steps = max(10, int(secs * 50))
         cx, cy = (x0 + x1) / 2 + (y1 - y0) * .08, (y0 + y1) / 2 - (x1 - x0) * .08
-        for i in range(1, steps + 1):
-            t = _ease(i / steps)
+        t0 = time.time()                       # time-based, so a slow or busy machine still takes `secs` (not secs x its per-event lag)
+        while True:
+            t = _ease(min(1.0, (time.time() - t0) / secs)) if secs > 0 else 1.0
             x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t ** 2 * x1
             y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t ** 2 * y1
             self.page.mouse.move(x, y)
-            self.page.wait_for_timeout(int(secs * 1000 / steps))
+            if t >= 1.0:
+                break
+            self.page.wait_for_timeout(8)
         self.pos = (x1, y1)
 
     def click(self, target, secs=0.8, after=0.5, **kw):
@@ -234,13 +236,15 @@ class Demo:
     def scroll(self, dy, secs=1.2, at=None):
         """Smooth wheel scroll by dy pixels over secs (the pointer is first moved onto `at`, default the page centre)."""
         self.move(at if at is not None else (self.vw // 2, self.vh // 2), .5)
-        steps = max(8, int(secs * 40))
-        done = 0
-        for i in range(1, steps + 1):
-            want = dy * _ease(i / steps)
+        t0, done = time.time(), 0
+        while True:
+            f = min(1.0, (time.time() - t0) / secs)
+            want = dy * _ease(f)
             self.page.mouse.wheel(0, want - done)
             done = want
-            self.page.wait_for_timeout(int(secs * 1000 / steps))
+            if f >= 1.0:
+                break
+            self.page.wait_for_timeout(12)
         self.wait(.3)
 
     # ------------------------------------------------------------------ output
