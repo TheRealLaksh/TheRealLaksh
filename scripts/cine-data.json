@@ -1,8 +1,8 @@
 {
  "built": "2026-12-05",
  "since": "2022",
- "repos": 21,
- "contributions": 5164,
+ "repos": 22,
+ "contributions": 5216,
  "langs": [
   "TypeScript",
   "JavaScript",
@@ -1492,10 +1492,35 @@
   ],
   [
    "2026-12-05",
-   69
+   121
   ]
  ],
  "commits": [
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Reshoot the Helios card around the player UI",
+   "date": "2026-12-05"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Reshoot the QR Art card: whole drop overlay",
+   "date": "2026-12-05"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Reshoot the ResumeDeck card: type straight on",
+   "date": "2026-12-05"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Replace the Vaultara card with PDFEdit in the",
+   "date": "2026-12-05"
+  },
+  {
+   "repo": "TheRealLaksh",
+   "msg": "Film the PDFEdit card: open a made-up",
+   "date": "2026-12-05"
+  },
   {
    "repo": "TheRealLaksh",
    "msg": "Keep client names out of the public repo",
@@ -1529,31 +1554,6 @@
   {
    "repo": "TheRealLaksh",
    "msg": "Rewrite the profile README as a film",
-   "date": "2026-12-03"
-  },
-  {
-   "repo": "TheRealLaksh",
-   "msg": "Record Namma Space as a GPU-rendered walk",
-   "date": "2026-12-03"
-  },
-  {
-   "repo": "TheRealLaksh",
-   "msg": "Add live project screen cards recorded from",
-   "date": "2026-12-03"
-  },
-  {
-   "repo": "TheRealLaksh",
-   "msg": "Refresh the cinematic graphics in the",
-   "date": "2026-12-03"
-  },
-  {
-   "repo": "TheRealLaksh",
-   "msg": "Add scene title cards and rolling end credits",
-   "date": "2026-12-03"
-  },
-  {
-   "repo": "TheRealLaksh",
-   "msg": "Add commit rain with a rolling contribution",
    "date": "2026-12-03"
   },
   {
