@@ -75,11 +75,13 @@ OVERLAY_JS = r"""
     addEventListener('mousemove', e => put(e.clientX, e.clientY), true);
     addEventListener('mousedown', e => { rip.style.left = e.clientX + 'px'; rip.style.top = e.clientY + 'px'; rip.classList.remove('go'); void rip.offsetWidth; rip.classList.add('go'); }, true);
     try { const p = (sessionStorage.__demo_pos || '').split(','); if (p.length === 2) put(+p[0], +p[1]); } catch (e) {}
-    window.__demoCaption = t => { try { sessionStorage.__demo_cap = t || ''; } catch (e) {} if (t) { cap.textContent = t; cap.classList.add('on'); } else cap.classList.remove('on'); };
+    const place = at => { if (at === 'top') { cap.style.top = '18px'; cap.style.bottom = 'auto'; } else { cap.style.top = 'auto'; cap.style.bottom = (typeof at === 'number' ? at : 34) + 'px'; } };
+    window.__demoCaption = (t, at) => { try { sessionStorage.__demo_cap = t || ''; if (at !== undefined) sessionStorage.__demo_cap_at = at === 'top' ? 'top' : (at == null ? '' : String(at)); } catch (e) {}
+      if (at !== undefined) place(at); if (t) { cap.textContent = t; cap.classList.add('on'); } else cap.classList.remove('on'); };
     window.__demoCard = (h, lines) => { if (h == null) { card.classList.remove('on'); return; }
       card.innerHTML = '<h1></h1>' + (lines || []).map(() => '<p></p>').join(''); card.querySelector('h1').textContent = h;
       card.querySelectorAll('p').forEach((p, i) => p.textContent = lines[i]); card.classList.add('on'); };
-    try { if (sessionStorage.__demo_cap) window.__demoCaption(sessionStorage.__demo_cap); } catch (e) {}
+    try { if (sessionStorage.__demo_cap) { const a = sessionStorage.__demo_cap_at; window.__demoCaption(sessionStorage.__demo_cap, a === 'top' ? 'top' : (a ? +a : undefined)); } } catch (e) {}
   };
   if (document.documentElement) mount(); else addEventListener('DOMContentLoaded', mount);
 })();
@@ -158,9 +160,10 @@ class Demo:
 
     hold = wait
 
-    def caption(self, text, secs=None):
-        """Show a small caption at the bottom; with secs it stays that long and then fades."""
-        self.page.evaluate("t => window.__demoCaption && window.__demoCaption(t)", text)
+    def caption(self, text, secs=None, at=None):
+        """Show a small caption at the bottom; with secs it stays that long and then fades. `at` moves it: "top", or a number = pixels
+        up from the bottom edge (page px), e.g. to sit above a player bar. It stays where it was put until the next caption sets `at`."""
+        self.page.evaluate("([t, a]) => window.__demoCaption && window.__demoCaption(t, a === null ? undefined : a)", [text, at])
         if secs:
             self.wait(secs)
             self.no_caption()
