@@ -527,32 +527,19 @@ def stats(login="TheRealLaksh"):
     cur, cur_r, best, best_r = streaks(days)
     first = dt.date.fromisoformat(days[0]["date"]).strftime("%b %Y")
 
-    # left card
-    rows = [("Total Stars Earned", stars), ("Total Commits (last year)", cc["totalCommitContributions"]), ("Total PRs", cc["totalPullRequestContributions"]),
-            ("Total Issues", cc["totalIssueContributions"]), ("Contributed to (last year)", u["repositoriesContributedTo"]["totalCount"])]
-    left = (box(0, 0, 590, 250) + runner(590, 250, 8, 0, 12, .45) + txt(MB, f"{login}'s GitHub Stats", 18, 28, 44, WHITE)[0]
-            + f'<circle cx="528" cy="39" r="3.4" fill="{WHITE}" style="animation:breathe 2s ease-in-out infinite"/>' + txt(M, "LIVE", 11, 558, 43, GREY, 2, "r")[0])
-    for i, (k, v) in enumerate(rows):
-        y = 84 + i * 33
-        left += f'<rect x="28" y="{y - 9}" width="6" height="6" fill="{WHITE}"/>' + txt(M, k, 14, 46, y, SOFT)[0] + txt(MB, str(v), 14, 330, y, WHITE, 0, "r")[0]
-    ring_c = (480, 138)
-    frac = min(active / 365, 1)
-    circ = 2 * math.pi * 52
-    left += (f'<circle cx="{ring_c[0]}" cy="{ring_c[1]}" r="52" fill="none" stroke="{LINE}" stroke-width="9"/>'
-             f'<circle cx="{ring_c[0]}" cy="{ring_c[1]}" r="52" fill="none" stroke="{WHITE}" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1" '
-             f'style="--p:{frac:.3f};transform:rotate(-90deg);transform-origin:{ring_c[0]}px {ring_c[1]}px;animation:ringfill 1.6s ease-out both"/>'
-             + txt(MB, str(active), 28, ring_c[0], ring_c[1] + 2, WHITE, 0, "m")[0] + txt(M, "ACTIVE DAYS", 9, ring_c[0], ring_c[1] + 22, GREY, 1, "m")[0])
-    # right card
-    right = box(0, 0, 590, 250) + runner(590, 250, 8, 4, 12, .45)
-    cols = [98, 295, 492]
-    right += f'<rect x="197" y="46" width="1.5" height="158" fill="{LINE}"/><rect x="394" y="46" width="1.5" height="158" fill="{LINE}"/>'
-    right += (txt(MB, f'{cal["totalContributions"]:,}', 38, cols[0], 126, WHITE, 0, "m")[0] + txt(M, "Total Contributions", 14, cols[0], 164, SOFT, 0, "m")[0]
-              + txt(M, f"{first} - Present", 11.5, cols[0], 188, DIM, 0, "m")[0])
-    right += (f'<g style="transform-origin:{cols[1]}px 112px;animation:spin 18s linear infinite"><circle cx="{cols[1]}" cy="112" r="40" fill="none" stroke="{WHITE}" stroke-width="5" stroke-dasharray="190 70" transform="rotate(-232 {cols[1]} 112)" stroke-linecap="round"/></g>'
-              + txt(MB, str(cur), 38, cols[1], 126, WHITE, 0, "m")[0] + txt(MB, "Current Streak", 14, cols[1], 182, WHITE, 0, "m")[0] + txt(M, cur_r, 11.5, cols[1], 204, DIM, 0, "m")[0])
-    right += txt(MB, str(best), 38, cols[2], 126, WHITE, 0, "m")[0] + txt(M, "Longest Streak", 14, cols[2], 164, SOFT, 0, "m")[0] + txt(M, best_r, 11.5, cols[2], 188, DIM, 0, "m")[0]
-    css = "@keyframes ringfill{from{stroke-dashoffset:1}to{stroke-dashoffset:calc(1 - var(--p))}}"
-    save("stats.svg", doc(1200, 250, f'<g>{left}</g><g transform="translate(610 0)">{right}</g>', css=css, label="GitHub stats"))
+    # bento tiles: four live numbers
+    ACC, PAPER, R = "#a8b8ff", "#f0f6fc", 12
+    tiles = [(f'{cal["totalContributions"]:,}', "contributions", f"{first} to today"),
+             (str(active), "active days", "in the last year"),
+             (str(cc["totalCommitContributions"]), "commits", "in the last year"),
+             (str(u["repositories"]["totalCount"]), "public repos", f"{stars} stars")]
+    tw, gap = (1200 - 3 * 20) / 4, 20
+    tl = ""
+    for i, (num, lab, sub) in enumerate(tiles):
+        x = i * (tw + gap)
+        tl += (f'<g transform="translate({x:.1f} 0)">{box(0, 0, tw, 150, R)}'
+               + txt(MB, num, 40, 28, 72, ACC if i == 0 else PAPER)[0] + txt(M, lab, 14, 28, 106, SOFT)[0] + txt(M, sub, 12, 28, 128, DIM)[0] + "</g>")
+    save("stats.svg", doc(1200, 150, tl, label=f'{cal["totalContributions"]} contributions, {active} active days, {cc["totalCommitContributions"]} commits, {u["repositories"]["totalCount"]} public repos in the last year'))
 
     # activity: contributions by month (last 12 months) + top languages
     last_day = dt.date.today().isoformat()
@@ -563,45 +550,44 @@ def stats(login="TheRealLaksh"):
     months = sorted(by_month)[-12:]
     vals = [by_month[m] for m in months]
     mx = max(max(vals), 1)
-    step = 1 if mx <= 5 else 5 if mx <= 25 else 10 if mx <= 60 else 25 if mx <= 150 else 50
+    step = next(s for s in (1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000, 10000) if mx / s <= 5)
     top = ((mx + step - 1) // step) * step
-    X0, X1, Y0, Y1 = 78, 668, 84, 244
+    CWD = 770
+    X0, X1, Y0, Y1 = 70, CWD - 30, 84, 250
     slot = (X1 - X0) / len(vals)
-    bw = min(34, slot * .6)
+    bw = min(30, slot * .58)
     grid = ""
     for g in range(0, top + 1, step):
         y = Y1 - (Y1 - Y0) * g / top
-        grid += f'<path d="M{X0} {y:.1f}H{X1}" stroke="{LINE}" stroke-dasharray="3 5"/>' + txt(M, str(g), 11.5, X0 - 12, y + 4, GREY, 0, "r")[0]
+        grid += f'<path d="M{X0} {y:.1f}H{X1}" stroke="{LINE}" stroke-dasharray="2 6"/>' + txt(M, str(g), 11, X0 - 12, y + 4, DIM, 0, "r")[0]
     bars = ""
     for i, (m, v) in enumerate(zip(months, vals)):
         cx = X0 + slot * (i + .5)
         h = (Y1 - Y0) * v / top
-        lab = dt.date.fromisoformat(m + "-01").strftime("%b").upper()
-        hi = v == max(vals) and v > 0
-        bars += (f'<g style="animation:fade .4s ease {i * .06:.2f}s both"><rect x="{cx - bw / 2:.1f}" y="{Y1 - h:.1f}" width="{bw:.1f}" height="{max(h, 1.5):.1f}" rx="3" fill="{WHITE if hi else "#8b949e"}" '
-                 f'style="transform-box:fill-box;transform-origin:50% 100%;animation:growy .7s ease-out {i * .06:.2f}s both{", breathe 3s ease-in-out 1.5s infinite" if hi else ""}"><title>{lab}: {v}</title></rect>'
-                 + (txt(MB, str(v), 12, cx, Y1 - h - 8, WHITE, 0, "m")[0] if v else "") + txt(M, lab, 11, cx, Y1 + 22, GREY, 0, "m")[0] + "</g>")
-    chart = box(0, 0, 700, 300) + runner(700, 300, 8, 2, 14, .4) + txt(MB, "Contributions by month", 18, 28, 44, WHITE)[0] + txt(M, "last 12 months", 12, 672, 44, DIM, 0, "r")[0] + grid + bars
+        lab = dt.date.fromisoformat(m + "-01").strftime("%b")
+        cur_m = i == len(vals) - 1
+        bars += (f'<rect x="{cx - bw / 2:.1f}" y="{Y1 - h:.1f}" width="{bw:.1f}" height="{max(h, 1.5):.1f}" rx="4" fill="{ACC if cur_m else "#484f58"}" '
+                 f'style="transform-box:fill-box;transform-origin:50% 100%;animation:growy .8s ease-out {i * .05:.2f}s both"><title>{lab}: {v}</title></rect>'
+                 + (txt(MB, str(v), 11.5, cx, Y1 - h - 8, ACC if cur_m else SOFT, 0, "m")[0] if v else "") + txt(M, lab, 11, cx, Y1 + 22, ACC if cur_m else GREY, 0, "m")[0])
+    chart = box(0, 0, CWD, 300, R) + txt(M, "contributions by month", 13, 30, 44, GREY)[0] + txt(M, "last 12 months", 12, CWD - 30, 44, DIM, 0, "r")[0] + grid + bars
     sizes = {}
     for r in u["repositories"]["nodes"]:
         for e in r["languages"]["edges"]:
             sizes[e["node"]["name"]] = sizes.get(e["node"]["name"], 0) + e["size"]
     topl = sorted(sizes.items(), key=lambda kv: -kv[1])[:6]
     tot = sum(sizes.values()) or 1
-    langs = box(0, 0, 480, 300) + runner(480, 300, 8, 6, 12, .4) + txt(MB, "Top languages", 18, 28, 44, WHITE)[0] + txt(M, "public repos", 12, 452, 44, DIM, 0, "r")[0]
+    LW = 1200 - CWD - 20
+    langs = box(0, 0, LW, 300, R) + txt(M, "languages", 13, 30, 44, GREY)[0] + txt(M, "public repos", 12, LW - 30, 44, DIM, 0, "r")[0]
     for i, (name, v) in enumerate(topl):
-        y = 86 + i * 34
+        y = 88 + i * 34
         pct = 100 * v / tot
-        langs += (txt(MB, name, 13.5, 28, y, WHITE)[0] + txt(M, f"{pct:.1f}%", 13, 452, y, GREY, 0, "r")[0]
-                  + f'<rect x="28" y="{y + 8}" width="424" height="5" rx="2.5" fill="{LINE}"/>'
-                  f'<rect x="28" y="{y + 8}" width="{max(424 * pct / 100, 3):.1f}" height="5" rx="2.5" fill="{WHITE}" style="transform-box:fill-box;transform-origin:0 50%;animation:grow .9s ease-out {i * .1:.1f}s both"/>')
+        bar_w = LW - 60
+        langs += (txt(MB, name, 13, 30, y, PAPER)[0] + txt(M, f"{pct:.1f}%", 12.5, LW - 30, y, GREY, 0, "r")[0]
+                  + f'<rect x="30" y="{y + 9}" width="{bar_w}" height="4" rx="2" fill="{LINE}"/>'
+                  f'<rect x="30" y="{y + 9}" width="{max(bar_w * pct / 100, 3):.1f}" height="4" rx="2" fill="{ACC if i == 0 else SOFT}" style="transform-box:fill-box;transform-origin:0 50%;animation:grow .9s ease-out {i * .1:.1f}s both"/>')
     css2 = "@keyframes growy{from{transform:scaleY(0)}to{transform:scaleY(1)}}"
-    save("activity.svg", doc(1200, 300, f'<g>{chart}</g><g transform="translate(720 0)">{langs}</g>', css=css2, label="Contributions by month and top languages"))
-    projects = pick_projects(u["projects"]["nodes"], login)
-    for i, r in enumerate(projects):
-        save(f"card-{i + 1:02d}.svg", card(i, r)[0])
-    write_readme_block(projects)
-    print("stats built", cur, best, [r["name"] for r in projects])
+    save("activity.svg", doc(1200, 300, f'<g>{chart}</g><g transform="translate({CWD + 20} 0)">{langs}</g>', css=css2, label="Contributions by month and top languages"))
+    print("stats built", cal["totalContributions"], active)
 
 
 # ---------------------------------------------------------------------------- run
