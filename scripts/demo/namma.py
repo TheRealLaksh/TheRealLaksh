@@ -8,18 +8,18 @@ overlay. Everything below is the real live site, real clicks and real key presse
 
 STORYBOARD (captions are small plain boxes at the top centre, about 2 to 4 s each; no zooms, no effects, no music)
   0:00  Title card        "Namma Space" / one phone video in, a walkable searchable 3D twin out / Techfest IIT Bombay 2026
-  0:05  1  Open the app    splash with the model loading (23 MB, runs in a desktop browser, no install); pointer to Enter and click;
+  0:04  1  Open the app    splash with the model loading (23 MB, runs in a desktop browser, no install); pointer to Enter and click;
                            the "Getting around" card (W A S D, mouse, search, map, E, G) is left on screen to read; Start exploring
-  0:20  2  Look and walk   start view: names float over doors, sink, cabinet, stool. Drag the view to look around, arrow keys to turn,
+  0:17  2  Look and walk   start view: names float over doors, sink, cabinet, stool. Drag the view to look around, arrow keys to turn,
                            hold W to walk forward and S to step back
-  0:45  3  Search          press "/", type "guitr" (a typo): the guitar is still found; results list rooms and walking distances.
+  0:37  3  Search          press "/", type "guitr" (a typo): the guitar is still found; results list rooms and walking distances.
                            Enter: the route card (distance, time, turn-by-turn steps), arrows on the floor, line on the minimap.
                            Click Guide me: the app walks the route through the door; arrival card for Guitar in Room B
-  1:10  4  Synonyms        Search another place: "closet" finds the wardrobes (nearest first, three matches). Down arrow + Enter to
+  1:06  4  Synonyms        Search another place: "closet" finds the wardrobes (nearest first, three matches). Down arrow + Enter to
                            choose the Room A wardrobe, then Jump there (straight to it, arrival card)
   1:30  5  Tools           E names what the view is aimed at (card with description); G shows the walkable floor the routes use
                            (G again hides it); the minimap is enlarged, and a click on the hall travels there by gliding; map shrinks
-  1:55  End card           "namma-space-claudus.pages.dev" / "github.com/TheRealLaksh/namma-space-r1"
+  1:49  End card           "namma-space-claudus.pages.dev" / "github.com/TheRealLaksh/namma-space-r1"
 Never pressed: M, the edit-mode tools (?edit tagger, calibration), anything that saves or downloads.
 """
 import os
@@ -145,7 +145,7 @@ def run():
         d.wait(0.8)
         d.press("e", after=2.6)
         d.click(d.page.get_by_role("button", name="Close"))
-        d.caption("G shows the walkable floor that routes are planned on")
+        d.caption("G shows the floor routes are planned on")
         d.press("g", after=2.8)
         d.press("g", after=1.0)
         d.caption("Enlarge the minimap")
