@@ -8,23 +8,26 @@ Run:   python scripts/demo/pdfedit.py                      -> assets/demos/pdfed
        python scripts/demo/pdfedit.py --only sample,form --out C:/some/scratch     (test a few chapters, no repo files touched)
 Needs: playwright (chromium), pymupdf, Pillow, ffmpeg on PATH.
 
-STORYBOARD (plain captions, about 2 s each; ~3 min in all)
-  0. Title card                         "PDFEdit"; "Edit the text of any PDF in your browser. Free, no sign-in."
-  1. Landing (about 8 s)                Heading, "Processed on your device. Your file is never uploaded.", the scripts list; scroll to
-                                        "How it works" and back. Click "Try a sample".
-  2. Sample document: edit the text      Retype the blue heading (same font, size, colour); Hindi line retyped (Devanagari shaped
-     (about 40 s)                       properly); Find and replace "April" -> "May"; Undo / Redo; zoom out and in.
-  3. Sample: mark up (about 45 s)       Add text (own words, bold); Highlight a line; Draw freehand; Rectangle, Ellipse, Arrow; Whiteout;
-                                        Redact (permanently removes what is underneath); Sign (type a name, place it); add an Image.
-  4. Forms (about 20 s)                 "Open another file" -> choose a PDF (plot-form.pdf): fill the Forms panel (text, list, tick box).
-  5. Pages and stamps (about 45 s)      Choose a 3-page order pack: Pages panel; turn, move earlier/later, duplicate, delete; Add pages
-                                        (merge a second PDF); Split options (shown, not run); Watermark "DRAFT" and page numbers.
-  6. Export options (about 12 s)        Download panel: reduce file size, flatten, password protect; page images (PNG/JPEG, dpi) and
-                                        plain text. Shown only.
-  7. Scanned page (about 25 s)          Choose an image-only PDF; "Recognise text on this page" (OCR on the device); retype a line.
-  8. Text inside a picture (about 25 s)  Choose a PNG notice: the image editor finds three text areas; change one (font and background
-                                        matched); hold the eye button to see the original.
-  9. Closing card                       "pdfedit.lakshpradhwani.com" and the GitHub address.
+STORYBOARD (small plain captions, about 2 s each; 4 min 17 s in all, 1920x1080, no sound)
+  0. Title card (3 s)                    "PDFEdit": edit the text of any PDF in your browser; free, no sign-in, never uploaded.
+  1. Landing (10 s)                      Heading, "Processed on your device. Your file is never uploaded."
+  2. Sample document (50 s)              "Try a sample"; retype the blue heading (font, size, colour kept); retype the Hindi line;
+                                         Undo and Redo; Find and replace "April" -> "May".
+  3. Mark-up tools (60 s)                Zoom out; Add text; Highlight; Draw freehand; Rectangle, Ellipse, Arrow; Whiteout;
+                                         Redact (asks "Permanently remove everything under this area?", then removes it).
+  4. Sign and picture (25 s)             Sign (type a name, place it on the line); Image tool places a small invented "PAID" stamp.
+  5. Forms (25 s)                        More > Open another file (the app asks about unsaved changes: Discard); choose a PDF with
+                                         form fields; fill name, list and tick box in the Forms panel.
+  6. Pages, merge, stamps (40 s)         3-page order pack; Pages panel: turn right/left, move earlier; Add pages (merge a second PDF);
+                                         Split options shown, not run; Watermark "DRAFT"; page numbers.
+  7. Export options (15 s)               Download panel: reduce size, flatten, password protect; page images (PNG/JPEG, dpi), plain text.
+                                         Shown only: no Download button is pressed.
+  8. Scanned page (25 s)                 Choose an image-only PDF; "Recognise text on this page" (on the device); retype a line.
+  9. Text inside a picture (30 s)        Close document, choose a PNG notice: the image editor finds 3 text areas; change one (font
+                                         and background matched); hold the eye button to see the original.
+ 10. Closing card (3.5 s)                "pdfedit.lakshpradhwani.com" and the GitHub address.
+
+Test takes: PDFEDIT_DEMO_DEV=1 skips the shared filming-slot lock and GPU flags (this site needs neither); a final take never sets it.
 """
 import argparse
 import os
