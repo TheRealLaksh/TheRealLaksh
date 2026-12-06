@@ -25,9 +25,9 @@ My own portfolio site, with scroll-driven motion, Three.js scenes, a /hire page 
 
 **Stack:** React, React Three Fiber, Framer Motion, JavaScript
 
-https://github.com/user-attachments/assets/5e9d4fce-9091-4c0c-bb88-d5d8fb1fd080
+https://github.com/user-attachments/assets/ba6e73b1-eb72-4d2b-b84a-bd6b0ba9e5af
 
-[Live site](https://lakshpradhwani.com) | [Repository](https://github.com/TheRealLaksh/Portfolio-V1) | [Watch demo (6 min)](https://github.com/user-attachments/assets/5e9d4fce-9091-4c0c-bb88-d5d8fb1fd080)
+[Live site](https://lakshpradhwani.com) | [Repository](https://github.com/TheRealLaksh/Portfolio-V1) | [Watch demo (4 min, 1.5x)](https://github.com/user-attachments/assets/ba6e73b1-eb72-4d2b-b84a-bd6b0ba9e5af)
 
 ### ResumeDeck
 
@@ -35,9 +35,9 @@ A free resume builder made for applicant tracking systems: live preview, an ATS 
 
 **Stack:** React, jsPDF, pdf.js
 
-https://github.com/user-attachments/assets/6da0d7b7-649e-4366-8604-006c33c8dfb5
+https://github.com/user-attachments/assets/f8bc535a-1c21-420f-9fb0-bf9146c55ff6
 
-[Live site](https://resumedeck.lakshpradhwani.com) | [Repository](https://github.com/TheRealLaksh/ResumeDeck) | [Watch demo (6 min)](https://github.com/user-attachments/assets/6da0d7b7-649e-4366-8604-006c33c8dfb5)
+[Live site](https://resumedeck.lakshpradhwani.com) | [Repository](https://github.com/TheRealLaksh/ResumeDeck) | [Watch demo (4 min, 1.5x)](https://github.com/user-attachments/assets/f8bc535a-1c21-420f-9fb0-bf9146c55ff6)
 
 ### Namma Space
 
@@ -45,9 +45,9 @@ My Techfest IIT Bombay 2026 entry. It turns a phone video of a room into a 3D mo
 
 **Stack:** JavaScript, Python, 3D web viewer
 
-https://github.com/user-attachments/assets/bc88e734-a740-4f90-b244-7c30eaf1872c
+https://github.com/user-attachments/assets/42db872a-ed16-49d5-97d1-038598c1502e
 
-[Live site](https://namma-space-claudus.pages.dev) | [Repository](https://github.com/TheRealLaksh/namma-space-r1) | [Watch demo (2 min)](https://github.com/user-attachments/assets/bc88e734-a740-4f90-b244-7c30eaf1872c)
+[Live site](https://namma-space-claudus.pages.dev) | [Repository](https://github.com/TheRealLaksh/namma-space-r1) | [Watch demo (1 min, 1.5x)](https://github.com/user-attachments/assets/42db872a-ed16-49d5-97d1-038598c1502e)
 
 ### QR Art
 
@@ -55,9 +55,9 @@ Blends any picture into a QR code that still scans. It runs entirely in the brow
 
 **Stack:** JavaScript, runs entirely in the browser
 
-https://github.com/user-attachments/assets/b4ed9a91-2a93-47b2-8cd7-84b1e480d2f5
+https://github.com/user-attachments/assets/b1e8a5e7-551a-465a-a65c-92eea5497fa8
 
-[Live site](https://qrart.lakshpradhwani.com) | [Watch demo (4 min)](https://github.com/user-attachments/assets/b4ed9a91-2a93-47b2-8cd7-84b1e480d2f5) | Source repository is private
+[Live site](https://qrart.lakshpradhwani.com) | [Watch demo (3 min, 1.5x)](https://github.com/user-attachments/assets/b1e8a5e7-551a-465a-a65c-92eea5497fa8) | Source repository is private
 
 ### PDFEdit
 
@@ -65,9 +65,9 @@ Edit a PDF right in the browser: retype its text in the same font, including Hin
 
 **Stack:** TypeScript, React, MuPDF, HarfBuzz, Tesseract OCR
 
-https://github.com/user-attachments/assets/64f4e974-3eac-48c3-a57f-e8fb1e89f2a6
+https://github.com/user-attachments/assets/78c8f012-96a8-437b-a8ee-6cba5f5dcbe6
 
-[Live site](https://pdfedit.lakshpradhwani.com) | [Repository](https://github.com/TheRealLaksh/pdfedit) | [Watch demo (4 min)](https://github.com/user-attachments/assets/64f4e974-3eac-48c3-a57f-e8fb1e89f2a6)
+[Live site](https://pdfedit.lakshpradhwani.com) | [Repository](https://github.com/TheRealLaksh/pdfedit) | [Watch demo (3 min, 1.5x)](https://github.com/user-attachments/assets/78c8f012-96a8-437b-a8ee-6cba5f5dcbe6)
 
 ### Helios
 
@@ -75,9 +75,9 @@ A lightweight music player with smooth controls and a full-screen now-playing vi
 
 **Stack:** HTML, CSS, JavaScript
 
-https://github.com/user-attachments/assets/ea077a86-2c5b-4b30-8203-b82318a88de9
+https://github.com/user-attachments/assets/c4fa96ba-ec6b-46a1-928c-ac9b5e659275
 
-[Live site](https://musicplayerlaksh.netlify.app) | [Repository](https://github.com/TheRealLaksh/Helios-Music-Player) | [Watch demo (5 min)](https://github.com/user-attachments/assets/ea077a86-2c5b-4b30-8203-b82318a88de9)
+[Live site](https://musicplayerlaksh.netlify.app) | [Repository](https://github.com/TheRealLaksh/Helios-Music-Player) | [Watch demo (3 min, 1.5x)](https://github.com/user-attachments/assets/c4fa96ba-ec6b-46a1-928c-ac9b5e659275)
 
 ## Now
 
