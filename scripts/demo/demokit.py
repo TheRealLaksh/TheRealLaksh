@@ -94,13 +94,14 @@ def _ease(t):
 
 class Demo:
     def __init__(self, key, url=None, out_dir=OUT_DIR, width=W, height=H, fps=FPS, scale=1.5, gpu=True, args=None, context_kwargs=None,
-                 max_mb=24, seed=7):
+                 max_mb=24, seed=7, pre_goto=None):
         self.key, self.url, self.out_dir = key, url, out_dir
         self.w, self.h, self.fps = width, height, fps          # output size in pixels
         self.scale = scale                                    # page viewport = output / scale, drawn at DPR = scale (bigger, easier to read UI)
         self.vw, self.vh = round(width / scale), round(height / scale)
         self.gpu, self.extra_args, self.ctx_kwargs, self.max_mb = gpu, args or [], context_kwargs or {}, max_mb
         self.rng = random.Random(seed)
+        self.pre_goto = pre_goto                              # optional callable(demo) run before the first page load (routes, init scripts)
         self.pos = (self.vw // 2, self.vh // 2)
         self._frames, self._work = [], None
         self._stack = contextlib.ExitStack()
@@ -119,6 +120,8 @@ class Demo:
         self._work = tempfile.mkdtemp(prefix=f"demo-{self.key}-")
         self._cdp = self.context.new_cdp_session(self.page)
         self._cdp.on("Page.screencastFrame", self._on_frame)
+        if self.pre_goto:
+            self.pre_goto(self)
         if self.url:
             self.goto(self.url)
         self._cdp.send("Page.startScreencast", {"format": "jpeg", "quality": 92, "maxWidth": self.w, "maxHeight": self.h, "everyNthFrame": 1})
@@ -262,7 +265,7 @@ class Demo:
                 f.write(f"file '{path.replace(chr(92), '/')}'\nduration {max(nxt - ts, .001):.4f}\n")
             f.write(f"file '{self._frames[-1][1].replace(chr(92), '/')}'\n")
         mp4 = os.path.join(self.out_dir, f"{self.key}.mp4")
-        for crf in (21, 24, 27, 30):
+        for crf in (21, 24, 27, 30, 33, 36):
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", concat,
                             "-vf", f"fps={self.fps},scale={self.w}:{self.h}:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-preset", "slow",
                             "-crf", str(crf), "-movflags", "+faststart", "-an", mp4], check=True)
