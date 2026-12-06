@@ -279,7 +279,8 @@ def frame_uri(key, n):
         return "data:image/webp;base64," + base64.b64encode(f.read()).decode()
 
 
-def project(p, i):
+def project(p, i, screen=True):
+    """screen=False leaves the screen black: livecards.py films the demo into it."""
     CW, CH, PAD = 590, 520, 16
     SW = CW - 2 * PAD
     SH = SW * 9 / 16
@@ -300,7 +301,9 @@ def project(p, i):
            + f'<rect x="{PAD + 70}" y="{PAD + 8}" width="{SW - 140}" height="{BAR - 16}" rx="9" fill="{INK}" stroke="{LINE}"/>'
            + txt(M, p["url"], 11.5, PAD + SW / 2, PAD + BAR / 2 + 4, GREY, 0, "m")[0]
            + dot(PAD + SW - 46, PAD + BAR / 2, 3.4) + txt(M, "live", 11, PAD + SW - 14, PAD + BAR / 2 + 4, ACC, 0, "r")[0])
-    screen = f'<g clip-path="url(#scr)">{bar}{imgs}<rect x="{PAD}" y="{y_img}" width="{SW}" height="{SH:.1f}" fill="url(#sh)"/></g>'
+    if not screen:
+        imgs = ""
+    screen = f'<g clip-path="url(#scr)">{bar}{imgs}' + (f'<rect x="{PAD}" y="{y_img}" width="{SW}" height="{SH:.1f}" fill="url(#sh)"/>' if imgs else "") + '</g>'
     screen += f'<path d="M{PAD + .5} {y_img + SH:.1f}V{PAD + 8}a8 8 0 0 1 8 -8H{PAD + SW - 8.5}a8 8 0 0 1 8 8V{y_img + SH:.1f}Z" fill="none" stroke="{LINE}"/>'
     ty = y_img + SH + 46
     text = txt(MB, p["title"], 24, 30, ty, PAPER)[0]
