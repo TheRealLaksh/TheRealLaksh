@@ -25,9 +25,9 @@ My own portfolio site, with scroll-driven motion, Three.js scenes, a /hire page 
 
 **Stack:** React, React Three Fiber, Framer Motion, JavaScript
 
-<a href="https://github.com/TheRealLaksh/TheRealLaksh/blob/main/assets/demos/portfolio.mp4" title="Play the Portfolio demo video"><img src="https://github.com/TheRealLaksh/TheRealLaksh/raw/main/assets/demos/portfolio.jpg" alt="Poster of the Portfolio demo: the home page of lakshpradhwani.com, an illustrated valley at night with the headline Building things so ideas actually ship. Click to play the 6 minute video." width="100%"></a>
+https://github.com/user-attachments/assets/5e9d4fce-9091-4c0c-bb88-d5d8fb1fd080
 
-[Live site](https://lakshpradhwani.com) | [Repository](https://github.com/TheRealLaksh/Portfolio-V1) | [Watch demo (video, 6 min)](https://github.com/TheRealLaksh/TheRealLaksh/blob/main/assets/demos/portfolio.mp4)
+[Live site](https://lakshpradhwani.com) | [Repository](https://github.com/TheRealLaksh/Portfolio-V1) | [Watch demo (6 min)](https://github.com/user-attachments/assets/5e9d4fce-9091-4c0c-bb88-d5d8fb1fd080)
 
 ### ResumeDeck
 
@@ -35,9 +35,9 @@ A free resume builder made for applicant tracking systems: live preview, an ATS 
 
 **Stack:** React, jsPDF, pdf.js
 
-<a href="https://github.com/TheRealLaksh/TheRealLaksh/blob/main/assets/demos/resumedeck.mp4" title="Play the ResumeDeck demo video"><img src="https://github.com/TheRealLaksh/TheRealLaksh/raw/main/assets/demos/resumedeck.jpg" alt="Poster of the ResumeDeck demo: the resume editor with a section list on the left and a live preview of a sample resume on the right. Click to play the 6 minute video." width="100%"></a>
+https://github.com/user-attachments/assets/6da0d7b7-649e-4366-8604-006c33c8dfb5
 
-[Live site](https://resumedeck.lakshpradhwani.com) | [Repository](https://github.com/TheRealLaksh/ResumeDeck) | [Watch demo (video, 6 min)](https://github.com/TheRealLaksh/TheRealLaksh/blob/main/assets/demos/resumedeck.mp4)
+[Live site](https://resumedeck.lakshpradhwani.com) | [Repository](https://github.com/TheRealLaksh/ResumeDeck) | [Watch demo (6 min)](https://github.com/user-attachments/assets/6da0d7b7-649e-4366-8604-006c33c8dfb5)
 
 ### Namma Space
 
@@ -45,9 +45,9 @@ My Techfest IIT Bombay 2026 entry. It turns a phone video of a room into a 3D mo
 
 **Stack:** JavaScript, Python, 3D web viewer
 
-<a href="https://github.com/TheRealLaksh/TheRealLaksh/blob/main/assets/demos/namma.mp4" title="Play the Namma Space demo video"><img src="https://github.com/TheRealLaksh/TheRealLaksh/raw/main/assets/demos/namma.jpg" alt="Poster of the Namma Space demo: a 3D scan of a room with object labels, a search for Guitar, step-by-step walking directions and a floor map. Click to play the 2 minute video." width="100%"></a>
+https://github.com/user-attachments/assets/bc88e734-a740-4f90-b244-7c30eaf1872c
 
-[Live site](https://namma-space-claudus.pages.dev) | [Repository](https://github.com/TheRealLaksh/namma-space-r1) | [Watch demo (video, 2 min)](https://github.com/TheRealLaksh/TheRealLaksh/blob/main/assets/demos/namma.mp4)
+[Live site](https://namma-space-claudus.pages.dev) | [Repository](https://github.com/TheRealLaksh/namma-space-r1) | [Watch demo (2 min)](https://github.com/user-attachments/assets/bc88e734-a740-4f90-b244-7c30eaf1872c)
 
 ### QR Art
 
@@ -55,9 +55,9 @@ Blends any picture into a QR code that still scans. It runs entirely in the brow
 
 **Stack:** JavaScript, runs entirely in the browser
 
-<a href="https://github.com/TheRealLaksh/TheRealLaksh/blob/main/assets/demos/qrart.mp4" title="Play the QR Art demo video"><img src="https://github.com/TheRealLaksh/TheRealLaksh/raw/main/assets/demos/qrart.jpg" alt="Poster of the QR Art demo: a QR code blended with a colourful picture, next to the six style choices and dot settings. Click to play the 4 minute video." width="100%"></a>
+https://github.com/user-attachments/assets/b4ed9a91-2a93-47b2-8cd7-84b1e480d2f5
 
-[Live site](https://qrart.lakshpradhwani.com) | [Watch demo (video, 4 min)](https://github.com/TheRealLaksh/TheRealLaksh/blob/main/assets/demos/qrart.mp4) | Source repository is private
+[Live site](https://qrart.lakshpradhwani.com) | [Watch demo (4 min)](https://github.com/user-attachments/assets/b4ed9a91-2a93-47b2-8cd7-84b1e480d2f5) | Source repository is private
 
 ### PDFEdit
 
@@ -65,9 +65,9 @@ Edit a PDF right in the browser: retype its text in the same font, including Hin
 
 **Stack:** TypeScript, React, MuPDF, HarfBuzz, Tesseract OCR
 
-<a href="https://github.com/TheRealLaksh/TheRealLaksh/blob/main/assets/demos/pdfedit.mp4" title="Play the PDFEdit demo video"><img src="https://github.com/TheRealLaksh/TheRealLaksh/raw/main/assets/demos/pdfedit.jpg" alt="Poster of the PDFEdit demo: a sample receipt open in the editor with highlights, a circled amount and Hindi text, and the annotation toolbar. Click to play the 4 minute video." width="100%"></a>
+https://github.com/user-attachments/assets/64f4e974-3eac-48c3-a57f-e8fb1e89f2a6
 
-[Live site](https://pdfedit.lakshpradhwani.com) | [Repository](https://github.com/TheRealLaksh/pdfedit) | [Watch demo (video, 4 min)](https://github.com/TheRealLaksh/TheRealLaksh/blob/main/assets/demos/pdfedit.mp4)
+[Live site](https://pdfedit.lakshpradhwani.com) | [Repository](https://github.com/TheRealLaksh/pdfedit) | [Watch demo (4 min)](https://github.com/user-attachments/assets/64f4e974-3eac-48c3-a57f-e8fb1e89f2a6)
 
 ### Helios
 
@@ -75,9 +75,9 @@ A lightweight music player with smooth controls and a full-screen now-playing vi
 
 **Stack:** HTML, CSS, JavaScript
 
-<a href="https://github.com/TheRealLaksh/TheRealLaksh/blob/main/assets/demos/helios.mp4" title="Play the Helios demo video"><img src="https://github.com/TheRealLaksh/TheRealLaksh/raw/main/assets/demos/helios.jpg" alt="Poster of the Helios demo: the full-screen now playing view with album art, a waveform, playback controls and the up next queue. Click to play the 5 minute video." width="100%"></a>
+https://github.com/user-attachments/assets/ea077a86-2c5b-4b30-8203-b82318a88de9
 
-[Live site](https://musicplayerlaksh.netlify.app) | [Repository](https://github.com/TheRealLaksh/Helios-Music-Player) | [Watch demo (video, 5 min)](https://github.com/TheRealLaksh/TheRealLaksh/blob/main/assets/demos/helios.mp4)
+[Live site](https://musicplayerlaksh.netlify.app) | [Repository](https://github.com/TheRealLaksh/Helios-Music-Player) | [Watch demo (5 min)](https://github.com/user-attachments/assets/ea077a86-2c5b-4b30-8203-b82318a88de9)
 
 ## Now
 
