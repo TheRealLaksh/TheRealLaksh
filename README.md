@@ -11,12 +11,12 @@
 
 <img src="assets/bento/h-projects.svg" alt="Projects" width="100%">
 
-<a href="https://lakshpradhwani.com" title="Open the live site"><img src="assets/bento/p-portfolio.svg" alt="Portfolio: my own site with a night-valley journey, Three.js scenes, a /hire page and an AI chat assistant" width="49%"></a>
-<a href="https://resumedeck.lakshpradhwani.com" title="Open the live site"><img src="assets/bento/p-resumedeck.svg" alt="ResumeDeck: a free resume builder made for applicant tracking systems" width="49%"></a>
-<a href="https://namma-space-claudus.pages.dev" title="Open the live site"><img src="assets/bento/p-namma.svg" alt="Namma Space: one phone video of a room becomes a 3D space you can walk and search" width="49%"></a>
-<a href="https://qrart.lakshpradhwani.com" title="Open the live site"><img src="assets/bento/p-qrart.svg" alt="QR Art: blends any picture into a QR code that still scans" width="49%"></a>
-<a href="https://pdfedit.lakshpradhwani.com" title="Open the live site"><img src="assets/bento/p-pdfedit.svg" alt="PDFEdit: retype a PDF's own text in the same font, in the browser" width="49%"></a>
-<a href="https://musicplayerlaksh.netlify.app" title="Open the live site"><img src="assets/bento/p-helios.svg" alt="Helios: a music player that takes its colours from the cover" width="49%"></a>
+<a href="https://lakshpradhwani.com" title="Open the live site"><img src="assets/bento/p-portfolio.webp" alt="Portfolio: my own site with a night-valley journey, Three.js scenes, a /hire page and an AI chat assistant" width="49%"></a>
+<a href="https://resumedeck.lakshpradhwani.com" title="Open the live site"><img src="assets/bento/p-resumedeck.webp" alt="ResumeDeck: a free resume builder made for applicant tracking systems" width="49%"></a>
+<a href="https://namma-space-claudus.pages.dev" title="Open the live site"><img src="assets/bento/p-namma.webp" alt="Namma Space: one phone video of a room becomes a 3D space you can walk and search" width="49%"></a>
+<a href="https://qrart.lakshpradhwani.com" title="Open the live site"><img src="assets/bento/p-qrart.webp" alt="QR Art: blends any picture into a QR code that still scans" width="49%"></a>
+<a href="https://pdfedit.lakshpradhwani.com" title="Open the live site"><img src="assets/bento/p-pdfedit.webp" alt="PDFEdit: retype a PDF's own text in the same font, in the browser" width="49%"></a>
+<a href="https://musicplayerlaksh.netlify.app" title="Open the live site"><img src="assets/bento/p-helios.webp" alt="Helios: a music player that takes its colours from the cover" width="49%"></a>
 
 <img src="assets/bento/h-demos.svg" alt="Demos" width="100%">
 
