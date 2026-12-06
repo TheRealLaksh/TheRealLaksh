@@ -12,6 +12,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from typo import Face, reveal, txt, typed  # noqa: E402
+from surface import DEFS as SDEFS, surface  # noqa: E402
 
 M, MB = Face("DMMono-Regular.ttf"), Face("DMMono-Medium.ttf")
 ICONS = json.load(open(os.path.join(os.path.dirname(__file__), "icons.json")))
@@ -53,8 +54,12 @@ def save(name, content):
         f.write(content)
 
 
-def box(x, y, w, h, r=8, fill=CARD, stroke=LINE):
-    return f'<rect x="{x + .75}" y="{y + .75}" width="{w - 1.5}" height="{h - 1.5}" rx="{r}" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>'
+_uid = [0]
+
+
+def box(x, y, w, h, r=8):
+    _uid[0] += 1
+    return surface(x, y, w, h, r, f"b{_uid[0]}")
 
 
 HL = ('<linearGradient id="hl"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/>'

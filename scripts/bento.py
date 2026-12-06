@@ -14,6 +14,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from typo import Face, txt, typed  # noqa: E402
+from surface import DEFS as SDEFS, surface  # noqa: E402
 
 HERE = os.path.dirname(__file__)
 OUT = os.path.join(HERE, "..", "assets", "bento")
@@ -36,7 +37,7 @@ CSS = ("@keyframes breathe{0%,100%{opacity:.35}50%{opacity:1}}"
 def doc(w, h, body, defs="", css="", label=""):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{label}">'
             f'<title>{label}</title><style>{CSS}{css}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>'
-            f'<defs>{defs}</defs>{body}</svg>')
+            f'<defs>{SDEFS}{defs}</defs>{body}</svg>')
 
 
 def save(name, content):
@@ -45,8 +46,12 @@ def save(name, content):
         f.write(content)
 
 
-def card(x, y, w, h, r=12, fill=INK, stroke=LINE):
-    return f'<rect x="{x + .75}" y="{y + .75}" width="{w - 1.5}" height="{h - 1.5}" rx="{r}" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>'
+_uid = [0]
+
+
+def card(x, y, w, h, r=12):
+    _uid[0] += 1
+    return surface(x, y, w, h, r, f"c{_uid[0]}")
 
 
 def dot(cx, cy, r=4, live=True):
@@ -171,7 +176,7 @@ def heading(title, aside=""):
     body = txt(MB, title, 24, 2, 40, PAPER)[0]
     if aside:
         body += txt(M, aside, 13, W - 2, 40, GREY, 0, "r")[0]
-    body += f'<rect x="0" y="{h - 14}" width="{W}" height="1.5" fill="{LINE}"/>'
+    body += f'<rect x="0" y="{h - 14}" width="{W}" height="1.5" fill="{LINE}"/><rect x="0" y="{h - 15}" width="{MB.width(title, 24) + 4:.0f}" height="3" rx="1.5" fill="{ACC}"/>'
     return doc(W, h, body, label=title)
 
 
@@ -349,8 +354,8 @@ def main():
     for key, name, icon, mono in BADGES:
         save(f"badge-{key}.svg", badge(name, icon, mono))
     save("h-projects.svg", heading("Projects", "six live apps, each with a recorded demo"))
-    save("h-stack.svg", heading("Stack"))
-    save("h-journey.svg", heading("Journey"))
+    save("h-stack.svg", heading("Stack", f"{sum(len(i) for _, i in STACK)} tools I ship with"))
+    save("h-journey.svg", heading("Journey", "2025 to now"))
     save("h-numbers.svg", heading("Numbers", "public activity, refreshed twice a day"))
     save("h-demos.svg", heading("Demos", "full walkthroughs, playing at 1.5x"))
     save("intro.svg", intro())
